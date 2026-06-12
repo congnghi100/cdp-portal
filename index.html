@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>docs — Documentation Portal</title>
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+  color: #1a1a2e;
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+/* ── Header ── */
+#site-header {
+  background: #16213e;
+  color: #e0e0e0;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+#site-header h1 { font-size: 1.1rem; font-weight: 600; color: #a8d8f0; }
+#site-header .timestamp { font-size: 0.75rem; color: #888; }
+
+/* ── Layout ── */
+#layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Sidebar ── */
+#sidebar {
+  width: 260px;
+  min-width: 220px;
+  background: #1a1a2e;
+  color: #cdd;
+  overflow-y: auto;
+  flex-shrink: 0;
+  min-height: 0;
+  padding: 12px 0;
+  border-right: 1px solid #2a2a4e;
+}
+#sidebar::-webkit-scrollbar { width: 5px; }
+#sidebar::-webkit-scrollbar-track { background: #1a1a2e; }
+#sidebar::-webkit-scrollbar-thumb { background: #3a3a6e; border-radius: 3px; }
+
+.nav-top { list-style: none; padding: 0 0 8px; }
+.nav-group { border-top: 1px solid #2a2a4e; padding: 8px 0 4px; }
+.nav-group-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7a90b8;
+  padding: 6px 16px 4px;
+}
+.nav-group ul { list-style: none; }
+.nav-item a {
+  display: block;
+  padding: 5px 16px 5px 20px;
+  color: #b0c4d8;
+  text-decoration: none;
+  font-size: 0.82rem;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-item a:hover { background: #252550; color: #e0f0ff; }
+.nav-item.active a {
+  background: #1e3a5f;
+  color: #a8d8f0;
+  border-left-color: #4a90d9;
+  font-weight: 600;
+}
+.nav-html a { color: #88aacc; font-style: italic; }
+
+/* ── Main content ── */
+#content {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 0;
+  background: #f8f9fa;
+}
+#content::-webkit-scrollbar { width: 8px; }
+#content::-webkit-scrollbar-track { background: #f0f0f0; }
+#content::-webkit-scrollbar-thumb { background: #c0c0c0; border-radius: 4px; }
+
+.doc-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 48px 60px;
+  border-bottom: 2px solid #e0e0e0;
+}
+.doc-section:last-child { border-bottom: none; }
+.doc-section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #999;
+  margin-bottom: 20px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+/* ── Typography ── */
+h1,h2,h3,h4,h5,h6 { line-height: 1.3; margin-top: 1.6em; margin-bottom: 0.5em; color: #16213e; }
+h1 { font-size: 1.9rem; border-bottom: 2px solid #d0d8e8; padding-bottom: 0.3em; }
+h2 { font-size: 1.45rem; border-bottom: 1px solid #e8edf5; padding-bottom: 0.25em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; }
+h5, h6 { font-size: 0.9rem; }
+.doc-section > *:first-child { margin-top: 0; }
+p { margin: 0.75em 0; }
+a { color: #2a6496; }
+a:hover { text-decoration: underline; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+hr { border: none; border-top: 1px solid #dde3ec; margin: 1.5em 0; }
+blockquote {
+  border-left: 4px solid #4a90d9;
+  background: #f0f6ff;
+  margin: 1em 0;
+  padding: 10px 16px;
+  color: #445;
+  border-radius: 0 4px 4px 0;
+}
+
+/* ── Code ── */
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.85em;
+  background: #eef1f6;
+  padding: 2px 5px;
+  border-radius: 3px;
+  color: #c7254e;
+}
+pre {
+  background: #1e2030;
+  color: #cdd6f4;
+  border-radius: 6px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  margin: 1em 0;
+  line-height: 1.5;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.83rem;
+  white-space: pre;
+  tab-size: 2;
+}
+pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  border-radius: 0;
+}
+/* ── Mermaid diagrams (render client-side; fallback = source) ── */
+pre.mermaid {
+  background: #ffffff;
+  color: #334;
+  border: 1px solid #e4e4ec;
+  text-align: center;
+  padding: 14px;
+}
+pre.mermaid svg { max-width: 100%; height: auto; }
+
+/* ── Tables ── */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  font-size: 0.9rem;
+}
+th, td {
+  border: 1px solid #d0d8e4;
+  padding: 8px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #e8edf5;
+  font-weight: 700;
+  color: #16213e;
+}
+tr:nth-child(even) td { background: #f5f7fa; }
+
+/* ── Lists ── */
+ul, ol { padding-left: 1.6em; margin: 0.6em 0; }
+li { margin: 0.25em 0; }
+li > ul, li > ol { margin: 0.2em 0; }
+.checkbox { font-size: 1.1em; }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  #sidebar { width: 200px; min-width: 160px; }
+  .doc-section { padding: 24px 20px 40px; }
+}
+
+</style>
+</head>
+<body>
+<header id="site-header">
+  <h1>docs — Documentation Portal</h1>
+  <span class="timestamp">Generated: 2026-06-12T02:26:09.071Z</span>
+</header>
+<div id="layout">
+  <nav id="sidebar">
+<ul class="nav-top">
+<li class="nav-item" data-target="doc-00-brainstorm-md"><a href="#doc-00-brainstorm-md">00-brainstorm</a></li>
+<li class="nav-item" data-target="doc-00-gaps-md"><a href="#doc-00-gaps-md">00-gaps</a></li>
+<li class="nav-item" data-target="doc-00-tracking-md"><a href="#doc-00-tracking-md">00-tracking</a></li>
+<li class="nav-item" data-target="doc-01-requirements-md"><a href="#doc-01-requirements-md">01-requirements</a></li>
+<li class="nav-item" data-target="doc-02-functions-md"><a href="#doc-02-functions-md">02-functions</a></li>
+<li class="nav-item" data-target="doc-03-overview-md"><a href="#doc-03-overview-md">03-overview</a></li>
+</ul>
+<div class="nav-group">
+<div class="nav-group-title">CanhBaoKhachSapRoi/DanhSach</div>
+<ul>
+<li class="nav-item" data-target="doc-CanhBaoKhachSapRoi-DanhSach-ascii-screen-md"><a href="#doc-CanhBaoKhachSapRoi-DanhSach-ascii-screen-md">ascii-screen</a></li>
+<li class="nav-item" data-target="doc-CanhBaoKhachSapRoi-DanhSach-brainstorm-md"><a href="#doc-CanhBaoKhachSapRoi-DanhSach-brainstorm-md">brainstorm</a></li>
+<li class="nav-item" data-target="doc-CanhBaoKhachSapRoi-DanhSach-design-spec-md"><a href="#doc-CanhBaoKhachSapRoi-DanhSach-design-spec-md">design-spec</a></li>
+<li class="nav-item nav-html"><a href="CanhBaoKhachSapRoi/DanhSach/html-design.html" target="_blank">html-design.html</a></li>
+<li class="nav-item" data-target="doc-CanhBaoKhachSapRoi-DanhSach-srs-md"><a href="#doc-CanhBaoKhachSapRoi-DanhSach-srs-md">srs</a></li>
+<li class="nav-item" data-target="doc-CanhBaoKhachSapRoi-DanhSach-usecase-md"><a href="#doc-CanhBaoKhachSapRoi-DanhSach-usecase-md">usecase</a></li>
+<li class="nav-item" data-target="doc-CanhBaoKhachSapRoi-DanhSach-userstory-md"><a href="#doc-CanhBaoKhachSapRoi-DanhSach-userstory-md">userstory</a></li>
+</ul>
+</div>
+<div class="nav-group">
+<div class="nav-group-title">CanhBaoKhachSapRoi/TongQuan</div>
+<ul>
+<li class="nav-item" data-target="doc-CanhBaoKhachSapRoi-TongQuan-ascii-screen-md"><a href="#doc-CanhBaoKhachSapRoi-TongQuan-ascii-screen-md">ascii-screen</a></li>
+<li class="nav-item" data-target="doc-CanhBaoKhachSapRoi-TongQuan-brainstorm-md"><a href="#doc-CanhBaoKhachSapRoi-TongQuan-brainstorm-md">brainstorm</a></li>
+<li class="nav-item" data-target="doc-CanhBaoKhachSapRoi-TongQuan-design-spec-md"><a href="#doc-CanhBaoKhachSapRoi-TongQuan-design-spec-md">design-spec</a></li>
+<li class="nav-item nav-html"><a href="CanhBaoKhachSapRoi/TongQuan/html-design.html" target="_blank">html-design.html</a></li>
+<li class="nav-item" data-target="doc-CanhBaoKhachSapRoi-TongQuan-srs-md"><a href="#doc-CanhBaoKhachSapRoi-TongQuan-srs-md">srs</a></li>
+<li class="nav-item" data-target="doc-CanhBaoKhachSapRoi-TongQuan-usecase-md"><a href="#doc-CanhBaoKhachSapRoi-TongQuan-usecase-md">usecase</a></li>
+<li class="nav-item" data-target="doc-CanhBaoKhachSapRoi-TongQuan-userstory-md"><a href="#doc-CanhBaoKhachSapRoi-TongQuan-userstory-md">userstory</a></li>
+</ul>
+</div>
+
+  </nav>
+  <main id="content">
+<section class="doc-section" id="doc-00-brainstorm-md">
+<div class="doc-section-title">00-brainstorm.md</div>
+<h1 id="brainstorm-dashboard-cnh-bo-khch-sp-ri-customer-churn-warning">Brainstorm — Dashboard Cảnh Báo Khách Sắp Rơi (Customer Churn Warning)</h1>
+<blockquote><p>Đầu ra của phỏng vấn IT-BA. Là đầu vào cho <code>ba-requirements</code>. Nguồn: BRD "Dashboard Cảnh Báo Khách Sắp Rơi" v1.0 + ngữ cảnh CDP TheAdvance (cdp_spec, data-architecture).</p></blockquote>
+<h2 id="1-tng-quan">1. Tổng quan</h2>
+<ul>
+<li><strong>Làm gì:</strong> Dashboard trên <strong>Superset (read-only)</strong> tổng hợp và hiển thị danh sách khách hàng có nguy cơ không quay lại ("khách sắp rơi"), phân loại theo 5 nhóm cảnh báo (CW01–CW05), kèm KPI tổng quan, biểu đồ phân tích đa chiều và bảng danh sách có bộ lọc.</li>
+<li><strong>Giải quyết vấn đề gì:</strong> Giúp CSKH/TVV &amp; quản lý <strong>chủ động</strong> phát hiện khách có dấu hiệu rời bỏ để chăm sóc kịp thời → tăng tỷ lệ tái mua, giảm thất thoát khách.</li>
+<li><strong>Vì sao bây giờ:</strong> Dữ liệu khách hàng đã được hợp nhất ở tầng Gold <code>cdp_analytics</code> của CDP; cần một lớp trực quan hoá cảnh báo để biến dữ liệu thành hành động chăm sóc.</li>
+</ul>
+<h2 id="2-ngi-dng-quyn-truy-cp">2. Người dùng &amp; quyền truy cập</h2>
+<ul>
+<li><strong>Vai trò sử dụng:</strong>
+<ul>
+<li><strong>CSKH/TVV</strong> — xem KPI/analytics &amp; danh sách khách <strong>được gán cho mình</strong>.</li>
+<li><strong>Branch Manager</strong> — xem toàn <strong>chi nhánh</strong> mình.</li>
+<li><strong>Management / BU Admin</strong> — xem toàn <strong>BU</strong>.</li>
+<li><strong>Data Analyst (Holding)</strong> — xem toàn bộ, read-only.</li>
+</ul>
+</li>
+<li><strong>Điều kiện gating / điểm vào:</strong> Đăng nhập Superset (SSO theo hệ CDP); áp <strong>row-level security</strong> theo CSKH phụ trách / chi nhánh / BU.</li>
+<li><strong>Quy mô dự kiến:</strong> Theo CDP — Phase 1 tới ~1M profile; danh sách cảnh báo là tập con (khách thoả điều kiện CW0x) cập nhật <strong>hằng ngày</strong>.</li>
+<li><strong>Giới hạn phạm vi quan trọng:</strong> <strong>Giao việc</strong> và <strong>cập nhật trạng thái xử lý</strong> KHÔNG làm trong Superset — chúng diễn ra ở CRM/công cụ vận hành. Dashboard chỉ <strong>đọc &amp; hiển thị</strong> trạng thái và cho lọc theo trạng thái.</li>
+</ul>
+<h2 id="3-lung-chnh-happy-path">3. Luồng chính (happy path)</h2>
+<table>
+<thead>
+<tr><th>Bước</th><th>Người dùng làm gì</th><th>Hệ thống làm gì</th><th>Người dùng thấy gì</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>(Nền) —</td><td>Batch hằng ngày quét dữ liệu, áp 5 quy tắc CW01–CW05, sinh/cập nhật bản ghi cảnh báo, gán CSKH</td><td>—</td></tr>
+<tr><td>2</td><td>CSKH/Manager mở dashboard</td><td>Áp row-level security, load dữ liệu cảnh báo theo phạm vi vai trò</td><td>KPI cards tổng quan khách sắp rơi</td></tr>
+<tr><td>3</td><td>Xem biểu đồ phân tích</td><td>Tổng hợp theo chi nhánh / CSKH / nguồn KH / nhóm dịch vụ / loại cảnh báo</td><td>Các biểu đồ analytics đa chiều</td></tr>
+<tr><td>4</td><td>Lọc danh sách (CN, CSKH, loại CB, thời gian, trạng thái, nguồn KH)</td><td>Truy vấn lại dữ liệu theo bộ lọc</td><td>Bảng danh sách khách cảnh báo đã lọc</td></tr>
+<tr><td>5</td><td>Đọc chi tiết từng dòng để chăm sóc</td><td>— (hành động chăm sóc &amp; cập nhật trạng thái thực hiện ở CRM)</td><td>Mã KH, tên, SĐT, CN, loại CB, ngày phát hiện, số ngày CB, CSKH, trạng thái, ngày xử lý gần nhất</td></tr>
+</tbody>
+</table>
+<h2 id="4-deep-dive-complexity-triggers-has_state_machine-has_multi_role-has_async_flow">4. Deep-dive <em>(complexity triggers: has<em>state</em>machine 🔴, has<em>multi</em>role 🟡, has<em>async</em>flow 🟡)</em></h2>
+<h3 id="41-bng-state-transitions-trng-thi-x-l-cnh-bo">4.1 Bảng State Transitions — trạng thái xử lý cảnh báo</h3>
+<blockquote><p>Vòng đời dữ liệu do CRM/batch điều khiển; dashboard chỉ <strong>phản ánh</strong> trạng thái.</p></blockquote>
+<table>
+<thead>
+<tr><th>Trạng thái hiện tại</th><th>Sự kiện</th><th>Trạng thái kế</th><th>Điều kiện</th></tr>
+</thead>
+<tbody>
+<tr><td><em>(chưa có)</em></td><td>Batch hằng ngày phát hiện khách thoả CW0x</td><td><strong>N</strong> Chưa xử lý</td><td>BR04 (bill Hoàn tất), BR05 (voucher hiệu lực)</td></tr>
+<tr><td>N</td><td>CSKH bắt đầu xử lý</td><td><strong>P</strong> Đang xử lý</td><td>Đã gán CSKH (BR06)</td></tr>
+<tr><td>P</td><td>CSKH liên hệ được khách</td><td><strong>C</strong> Đã liên hệ</td><td>—</td></tr>
+<tr><td>C</td><td>Khách đồng ý hẹn</td><td><strong>B</strong> Đã đặt lịch</td><td>Có lịch hẹn mới</td></tr>
+<tr><td>B</td><td>Khách phát sinh giao dịch mới</td><td><strong>R</strong> Đã quay lại <em>(kết thúc)</em></td><td>Hóa đơn Hoàn tất mới</td></tr>
+<tr><td>N / P / C / B</td><td>Khách phát sinh giao dịch mới (tự động)</td><td><strong>R</strong> <em>(kết thúc)</em></td><td>BR03 — hệ thống auto loại cảnh báo hết hiệu lực</td></tr>
+<tr><td>N / P / C / B</td><td>CSKH đánh dấu không cần xử lý</td><td><strong>X</strong> Bỏ qua <em>(kết thúc)</em></td><td>—</td></tr>
+</tbody>
+</table>
+<h3 id="42-scenario-matrix-vai-tr-kh-nng-trong-phm-vi-superset">4.2 Scenario Matrix — vai trò × khả năng (trong phạm vi Superset)</h3>
+<table>
+<thead>
+<tr><th>Vai trò</th><th>Xem KPI/Analytics</th><th>Xem danh sách</th><th>Phạm vi dữ liệu</th><th>Giao việc</th><th>Cập nhật trạng thái</th></tr>
+</thead>
+<tbody>
+<tr><td>CSKH/TVV</td><td>✅ (của mình)</td><td>✅ khách được gán</td><td>Chỉ khách mình phụ trách</td><td>❌ (ở CRM)</td><td>❌ (ở CRM)</td></tr>
+<tr><td>Branch Manager</td><td>✅</td><td>✅ toàn chi nhánh</td><td>Chi nhánh mình</td><td>❌ (ở CRM)</td><td>❌ (ở CRM)</td></tr>
+<tr><td>Management / BU Admin</td><td>✅</td><td>✅ toàn BU</td><td>Toàn BU</td><td>❌ (ở CRM)</td><td>❌ (ở CRM)</td></tr>
+<tr><td>Data Analyst (Holding)</td><td>✅</td><td>✅ read-only</td><td>Toàn bộ</td><td>❌</td><td>❌</td></tr>
+</tbody>
+</table>
+<blockquote><p>Ghi chú: cột "Giao việc / Cập nhật trạng thái" đều ❌ trong Superset (read-only). Quyền tương ứng nằm ở CRM, ngoài phạm vi project này.</p></blockquote>
+<h3 id="43-ascii-flow-quy-trnh">4.3 ASCII Flow — quy trình</h3>
+<pre><code>[Batch hằng ngày ~2AM]
+       |
+       v
+ Quét nguồn: Customer / Invoice / Appointment /
+ Voucher / CustomerActivity  (BR04: bill Hoàn tất,
+                              BR05: voucher hiệu lực)
+       |
+       v
+ Áp 5 quy tắc CW01..CW05  (1 khách có thể trúng nhiều - BR01)
+       |
+       v
+ Sinh/cập nhật bản ghi cảnh báo  &lt;-----------------------+
+       |                                                  |
+       v                                          BR03: khách có
+ Gán CSKH/TVV phụ trách (BR06)                     giao dịch mới
+       |                                          -&gt; auto loại bỏ
+       v                                                  |
+ [SUPERSET - read-only]                                   |
+ Dashboard:  KPI cards | Analytics (CN/CSKH/nguồn/        |
+             nhóm DV/loại CB) | Danh sách + bộ lọc        |
+       |                                                  |
+       v                                                  |
+ [CRM - ngoài phạm vi] CSKH chăm sóc + cập nhật           |
+ trạng thái  N-&gt;P-&gt;C-&gt;B-&gt;R / X  ------------------------- +</code></pre>
+<h2 id="5-validation-wording">5. Validation &amp; wording</h2>
+<h3 id="51-quy-tc-cnh-bo-ngng-chnh-xc">5.1 Quy tắc cảnh báo (ngưỡng chính xác)</h3>
+<table>
+<thead>
+<tr><th>Mã</th><th>Tên</th><th>Điều kiện chính xác</th><th>Ưu tiên</th></tr>
+</thead>
+<tbody>
+<tr><td>CW01</td><td>Khách mới chưa có lịch lần 2</td><td>Đúng <strong>1</strong> hóa đơn hoàn tất, sau <strong>3 ngày</strong> chưa có lịch hẹn tiếp theo</td><td>Trung bình</td></tr>
+<tr><td>CW02</td><td>Khách đã làm 7 ngày chưa chăm sóc</td><td>Sau <strong>7 ngày</strong> kể từ lần dùng dịch vụ gần nhất, không có hoạt động CSKH</td><td>Cao</td></tr>
+<tr><td>CW03</td><td>Khách 14 ngày chưa quay lại</td><td>Sau <strong>14 ngày</strong> kể từ lần dùng dịch vụ gần nhất, không phát sinh hóa đơn mới</td><td>Rất cao</td></tr>
+<tr><td>CW04</td><td>Khách nhận voucher chưa dùng</td><td>Voucher phát hành <strong>≥ 7 ngày</strong>, chưa dùng, còn hiệu lực</td><td>Trung bình</td></tr>
+<tr><td>CW05</td><td>Bill đầu cao chưa tái mua</td><td>Bill đầu tiên <strong>≥ 2.000.000 VNĐ</strong>, sau <strong>30 ngày</strong> chưa phát sinh hóa đơn mới</td><td>Rất cao</td></tr>
+</tbody>
+</table>
+<h3 id="52-kpi-cards-6-ch-s">5.2 KPI cards (6 chỉ số)</h3>
+<p>Tổng khách sắp rơi · Khách mới chưa có lịch lần 2 (CW01) · Khách 7 ngày chưa chăm sóc (CW02) · Khách 14 ngày chưa quay lại (CW03) · Khách nhận voucher chưa dùng (CW04) · Bill đầu cao chưa tái mua (CW05).</p>
+<h3 id="53-ct-bng-danh-sch-10-ct">5.3 Cột bảng danh sách (10 cột)</h3>
+<p>Mã KH · Tên KH · SĐT · Chi nhánh · Loại cảnh báo · Ngày phát hiện · Số ngày cảnh báo · CSKH phụ trách · Trạng thái xử lý · Ngày xử lý gần nhất.</p>
+<h3 id="54-b-lc-6">5.4 Bộ lọc (6)</h3>
+<p>Chi nhánh · CSKH phụ trách · Loại cảnh báo · Khoảng thời gian · Trạng thái xử lý · Nguồn khách hàng.</p>
+<h3 id="55-phn-tch-analytics-5-chiu">5.5 Phân tích analytics (5 chiều)</h3>
+<p>Theo: Chi nhánh · Nhân viên CSKH phụ trách · Nguồn khách hàng · Nhóm dịch vụ · Loại cảnh báo.</p>
+<h3 id="56-m-trng-thi-x-l">5.6 Mã trạng thái xử lý</h3>
+<p>N Chưa xử lý · P Đang xử lý · C Đã liên hệ · B Đã đặt lịch · R Đã quay lại · X Bỏ qua.</p>
+<h2 id="6-ng-cnh-h-thng">6. Ngữ cảnh hệ thống</h2>
+<ul>
+<li><strong>Loại thông tin cần đọc/hiển thị:</strong> bản ghi cảnh báo (mã KH, loại CB, ngày phát hiện, số ngày CB, CSKH, trạng thái, ngày xử lý gần nhất); thông tin khách (tên, SĐT, chi nhánh, nguồn); hóa đơn, lịch hẹn, voucher, hoạt động CSKH — để dẫn xuất cảnh báo.</li>
+<li><strong>Bảng nguồn (theo BRD):</strong> Customer, Invoice, Appointment, Voucher, CustomerActivity, Employee, Branch → ánh xạ vào tầng Gold <code>cdp_analytics</code> của CDP (giả định <strong>đã có sẵn</strong>).</li>
+<li><strong>Dịch vụ ngoài:</strong> Superset (BI/visualization), ClickHouse (kho dữ liệu Gold). CRM = nơi giao việc &amp; cập nhật trạng thái (ngoài phạm vi).</li>
+<li><strong>Kênh thông báo:</strong> không có trong phạm vi (không auto SMS/gọi điện — out-of-scope).</li>
+<li><strong>Xử lý nền / real-time:</strong> <strong>Batch hằng ngày</strong> (BR02) — không yêu cầu real-time. Dashboard cập nhật theo ngày.</li>
+</ul>
+<h2 id="7-edge-case-ri-ro">7. Edge case &amp; rủi ro</h2>
+<ul>
+<li><strong>1 khách nhiều cảnh báo (BR01):</strong> khách có thể xuất hiện ở nhiều loại CW cùng lúc → KPI đếm theo từng loại có thể trùng khách; "Tổng khách sắp rơi" phải đếm <strong>distinct</strong> khách.</li>
+<li><strong>Cảnh báo hết hiệu lực (BR03):</strong> khi khách có giao dịch mới, batch loại cảnh báo → cần phản ánh ngay ở lần refresh kế tiếp (theo ngày).</li>
+<li><strong>Dữ liệu nguồn trễ/thiếu:</strong> nếu tầng Gold chưa cập nhật trong ngày → cảnh báo có thể sai lệch; cần chỉ báo "dữ liệu tính đến &lt;ngày&gt;".</li>
+<li><strong>Bill hoàn tất vs huỷ (BR04):</strong> chỉ đếm hóa đơn trạng thái <strong>Hoàn tất</strong>; voucher chỉ tính <strong>còn hiệu lực</strong> (BR05).</li>
+<li><strong>Row-level security:</strong> CSKH chỉ được thấy khách của mình — cấu hình sai → lộ dữ liệu khách của người khác.</li>
+<li><strong>Quy mô:</strong> danh sách lớn (tới hàng chục nghìn dòng) → cần phân trang/giới hạn + hiệu năng truy vấn ClickHouse (mục tiêu dashboard &lt; 3s).</li>
+</ul>
+<h2 id="open-questions">Open Questions</h2>
+<ul>
+<li><span class="checkbox">&#9744;</span> OQ-01: Cảnh báo &amp; trạng thái nằm ở <strong>bảng/dataset nào</strong> trong tầng Gold <code>cdp_analytics</code>? (BRD nêu bảng logic Customer/Invoice/... nhưng chưa map sang tên bảng ClickHouse thực tế). → cần khi đặc tả dataset/build.</li>
+<li><span class="checkbox">&#9744;</span> OQ-02: "Nguồn khách hàng" lấy giá trị từ trường nào (lead source / channel)? Danh mục giá trị cụ thể?</li>
+<li><span class="checkbox">&#9744;</span> OQ-03: "Nhóm dịch vụ" được phân loại theo danh mục nào (service category của BU Beauty)?</li>
+<li><span class="checkbox">&#9744;</span> OQ-04: Dashboard phục vụ <strong>những BU nào</strong> trong đợt này (Ngọc Dung / Zema / Ocany hay tất cả)? BRD nghiêng về ngành Beauty (lịch hẹn, liệu trình) → suy đoán ND &amp; Zema.</li>
+<li><span class="checkbox">&#9744;</span> OQ-05: "Số ngày cảnh báo" tính từ <strong>ngày phát hiện</strong> hay từ <strong>mốc điều kiện</strong> (vd lần dùng dịch vụ gần nhất)?</li>
+<li><span class="checkbox">&#9744;</span> OQ-06: Có cần <strong>scheduled export</strong> (gửi báo cáo định kỳ) không? CDP F5.1 có nhắc, BRD này không.</li>
+</ul>
+<h2 id="gi-nh">Giả định</h2>
+<ul>
+<li>A1: Tầng Gold <code>cdp_analytics</code> (CDP) <strong>đã có sẵn</strong> dữ liệu cần thiết; project chỉ thiết kế + dựng dashboard Superset đọc từ đó.</li>
+<li>A2: Logic sinh cảnh báo (áp CW01–CW05) đã được tính sẵn ở backend/batch và lưu thành bản ghi cảnh báo; Superset <strong>không</strong> tự tính cảnh báo mà đọc kết quả. <em>(Nếu chưa có, OQ-01 sẽ kéo theo việc đặc tả SQL/dataset tính cảnh báo — cần xác nhận.)</em></li>
+<li>A3: Giao việc + cập nhật trạng thái xử lý làm ở <strong>CRM</strong> (ngoài phạm vi Superset); dashboard chỉ đọc trạng thái.</li>
+<li>A4: Đối tượng chính là <strong>ngành Beauty (Ngọc Dung, Zema)</strong> do BRD xoay quanh lịch hẹn/liệu trình/voucher; chờ xác nhận OQ-04.</li>
+<li>A5: Cập nhật <strong>theo ngày</strong> (batch), không real-time (BR02).</li>
+<li>A6: "Tổng khách sắp rơi" đếm <strong>distinct</strong> khách (do BR01 cho phép 1 khách nhiều cảnh báo).</li>
+</ul>
+</section>
+<section class="doc-section" id="doc-00-gaps-md">
+<div class="doc-section-title">00-gaps.md</div>
+<h1 id="bo-co-gap-dashboard-cnh-bo-khch-sp-ri">Báo cáo Gap — Dashboard Cảnh Báo Khách Sắp Rơi</h1>
+<blockquote><p>Cập nhật: 2026-06-12 · Scope chạy: <code>screen-spec</code> (S01 Tổng quan, S02 Danh sách) Gate QA độ phủ/truy vết tài liệu (không phải phân tích AS-IS/TO-BE).</p></blockquote>
+<h2 id="ph">Độ phủ</h2>
+<p><strong>Scope <code>screen-spec</code>: 2/2 màn đạt phần đặc tả (6/6 file spec mỗi màn).</strong></p>
+<p><strong>S01 — Tổng quan cảnh báo</strong></p>
+<ul>
+<li>srs.md không rỗng ✓ · 11/11 <code>R-S01</code> chức năng trích <code>F</code> tồn tại ✓ · 5/5 phi chức năng trích <code>NFR</code>/<code>BR</code>/<code>F20</code> ✓</li>
+<li>usecase.md ✓ (5 UC, có luồng ngoại lệ) · userstory.md ✓ (8 US, đủ Given-When-Then) · design-spec.md ✓ (UI States ⚪🔄🔴🟢 + CTA Primary/Secondary)</li>
+<li>⏳ test.md &amp; plan.md chưa có — thuộc bước kế tiếp (ba-test → ba-build), chưa tới hạn ở scope này.</li>
+</ul>
+<p><strong>S02 — Danh sách khách cảnh báo</strong></p>
+<ul>
+<li>srs.md không rỗng ✓ · 14/14 <code>R-S02</code> chức năng trích <code>F</code> tồn tại ✓ · 6/6 phi chức năng trích <code>NFR</code>/<code>BR</code>/<code>F20</code> ✓</li>
+<li>usecase.md ✓ (6 UC, có luồng ngoại lệ) · userstory.md ✓ (7 US, đủ Given-When-Then) · design-spec.md ✓ (UI States + CTA)</li>
+<li>⏳ test.md &amp; plan.md chưa có — bước kế tiếp.</li>
+</ul>
+<h2 id="bng-gap">Bảng gap</h2>
+<table>
+<thead>
+<tr><th>ID</th><th>Mức</th><th>Scope</th><th>Mô tả</th><th>Vị trí</th><th>Sửa bằng</th></tr>
+</thead>
+<tbody>
+<tr><td>—</td><td>—</td><td>screen-spec</td><td>Không phát hiện gap trong phần đặc tả 6 file của S01 và S02.</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+<blockquote><p>Lưu ý: <code>test.md</code> (TC cho mọi R-S/GWT/luồng) và <code>plan.md</code> chưa tồn tại nhưng là <strong>các bước tiếp theo của pipeline</strong> (ba-test, ba-build), không tính là gap ở gate <code>screen-spec</code>. Sẽ được kiểm khi chạy gate scope <code>&amp;lt;tên màn&amp;gt;</code> đầy đủ (sau ba-test) và <code>build</code> (sau ba-build).</p></blockquote>
+<h2 id="cn-xc-nhn">Cần xác nhận</h2>
+<blockquote><p>Kế thừa Open Questions của brainstorm/requirements — không phải gap theo luật, nhưng nên chốt trước khi build.</p></blockquote>
+<ul>
+<li>OQ-01: Cảnh báo &amp; trạng thái N/P/C/B/R/X nằm ở bảng/dataset nào trong <code>cdp_analytics</code>? Logic CW01–CW05 đã tính sẵn hay cần SQL? (ảnh hưởng dataset KPI/chart/bảng)</li>
+<li>OQ-02: "Nguồn khách hàng" lấy từ trường nào, danh mục giá trị? (bộ lọc F17, chart F06)</li>
+<li>OQ-03: "Nhóm dịch vụ" theo danh mục nào? (chart F07)</li>
+<li>OQ-04: Dashboard phục vụ BU nào đợt này (ND / Zema / Ocany / tất cả)?</li>
+<li>OQ-05: "Số ngày cảnh báo" tính từ ngày phát hiện hay từ mốc điều kiện CW? (cột &amp; sắp xếp S02)</li>
+<li>OQ-06: Có cần scheduled export không?</li>
+<li>OQ-07 (mới): Danh sách S02 mặc định có ẩn trạng thái kết thúc R/X không?</li>
+<li>OQ-08 (mới): SĐT (PII) có cần che một phần theo vai trò không?</li>
+<li>OQ-09 (mới): Cỡ trang mặc định của bảng S02 (50/100…) và cho phép đổi không?</li>
+</ul>
+</section>
+<section class="doc-section" id="doc-00-tracking-md">
+<div class="doc-section-title">00-tracking.md</div>
+<h1 id="ma-trn-truy-vt-ti-liu-dashboard-cnh-bo-khch-sp-ri">Ma trận truy vết tài liệu — Dashboard Cảnh Báo Khách Sắp Rơi</h1>
+<p>Trạng thái: ✅ xong · ⬜ chưa làm · ⚠️ cần cập nhật Một dòng = một màn hình. Màn phục vụ nhiều chức năng → cột "Mã CN" liệt kê nhiều mã.</p>
+<table>
+<thead>
+<tr><th>Mã CN</th><th>Chức năng</th><th>Nhóm</th><th>Màn hình</th><th>Folder</th><th>ascii</th><th>brainstorm</th><th>srs</th><th>usecase</th><th>userstory</th><th>design-spec</th><th>html</th><th>test</th><th>plan</th><th>Trạng thái</th><th>Cập nhật cuối</th></tr>
+</thead>
+<tbody>
+<tr><td>F01, F02, F03, F04, F05, F06, F07, F08, F18, F19, F20</td><td>Tổng quan cảnh báo</td><td>CanhBaoKhachSapRoi</td><td>TongQuan</td><td><code>docs/CanhBaoKhachSapRoi/TongQuan/</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>⬜</td><td>⬜</td><td>Đã dựng HTML</td><td>2026-06-12</td></tr>
+<tr><td>F09, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20</td><td>Danh sách khách cảnh báo</td><td>CanhBaoKhachSapRoi</td><td>DanhSach</td><td><code>docs/CanhBaoKhachSapRoi/DanhSach/</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>⬜</td><td>⬜</td><td>Đã dựng HTML</td><td>2026-06-12</td></tr>
+</tbody>
+</table>
+</section>
+<section class="doc-section" id="doc-01-requirements-md">
+<div class="doc-section-title">01-requirements.md</div>
+<h1 id="ti-liu-yu-cu-dashboard-cnh-bo-khch-sp-ri-customer-churn-warning">Tài liệu yêu cầu — Dashboard Cảnh Báo Khách Sắp Rơi (Customer Churn Warning)</h1>
+<blockquote><p>Phân loại yêu cầu: Business → Stakeholder → Solution (Functional/Non-functional) → Transition. Thuộc tính mỗi yêu cầu: ID · Nguồn · Ưu tiên (MoSCoW) · Trạng thái · Truy vết. Nguồn: <code>docs/00-brainstorm.md</code>, BRD "Dashboard Cảnh Báo Khách Sắp Rơi" v1.0, ngữ cảnh CDP TheAdvance. Trạng thái mặc định mọi yêu cầu: <strong>Đề xuất</strong> (chờ duyệt).</p></blockquote>
+<h2 id="1-business-need">1. Business Need</h2>
+<p>Khách hàng (chủ yếu ngành Beauty — Ngọc Dung, Zema) có dấu hiệu ngừng sử dụng dịch vụ nhưng đội CSKH/TVV <strong>không phát hiện kịp thời</strong> để chăm sóc, dẫn tới mất khách và giảm tỷ lệ tái mua. Dữ liệu đã được hợp nhất tại tầng Gold <code>cdp_analytics</code> của CDP nhưng <strong>chưa có lớp trực quan hoá cảnh báo</strong> giúp đội tuyến đầu hành động. Cần một dashboard tổng hợp tự động (trên Superset, read-only) hiển thị khách sắp rơi theo các quy tắc nghiệp vụ để CSKH chủ động chăm sóc.</p>
+<h2 id="2-business-requirements-br">2. Business Requirements (BR)</h2>
+<table>
+<thead>
+<tr><th>ID</th><th>Yêu cầu nghiệp vụ</th><th>Lý do (rationale)</th><th>Ưu tiên</th></tr>
+</thead>
+<tbody>
+<tr><td>BR-01</td><td>Tăng tỷ lệ tái mua và hạn chế thất thoát khách hàng</td><td>Mục tiêu cốt lõi của dự án</td><td>Must</td></tr>
+<tr><td>BR-02</td><td>Giúp CSKH/TVV chủ động phát hiện khách có nguy cơ rời bỏ theo quy tắc kinh doanh</td><td>Biến dữ liệu thành hành động chăm sóc</td><td>Must</td></tr>
+<tr><td>BR-03</td><td>Cung cấp góc nhìn quản trị (KPI + phân tích đa chiều) về tình trạng khách sắp rơi cho quản lý chi nhánh/BU</td><td>Hỗ trợ ra quyết định và điều phối nguồn lực CSKH</td><td>Should</td></tr>
+<tr><td>BR-04</td><td>Đảm bảo mỗi người chỉ thấy dữ liệu trong phạm vi vai trò của mình</td><td>Bảo mật dữ liệu khách hàng, tuân thủ access control CDP</td><td>Must</td></tr>
+</tbody>
+</table>
+<h2 id="3-stakeholder-requirements-str">3. Stakeholder Requirements (StR)</h2>
+<table>
+<thead>
+<tr><th>ID</th><th>Nhóm liên quan</th><th>Nhu cầu</th><th>Trace BR</th></tr>
+</thead>
+<tbody>
+<tr><td>StR-01</td><td>CSKH/TVV</td><td>Xem nhanh danh sách khách <strong>được gán cho mình</strong> đang ở nhóm cảnh báo để chăm sóc → thúc đẩy tái mua</td><td>BR-01, BR-02</td></tr>
+<tr><td>StR-02</td><td>Branch Manager</td><td>Theo dõi tình trạng khách sắp rơi toàn <strong>chi nhánh</strong>, phân bổ theo CSKH</td><td>BR-03</td></tr>
+<tr><td>StR-03</td><td>Management / BU Admin</td><td>Nhìn tổng quan KPI &amp; phân tích theo nhiều chiều ở cấp <strong>BU</strong></td><td>BR-03</td></tr>
+<tr><td>StR-04</td><td>Data Analyst (Holding)</td><td>Truy cập toàn bộ dữ liệu cảnh báo (read-only) để phân tích sâu</td><td>BR-03</td></tr>
+<tr><td>StR-05</td><td>Mọi vai trò</td><td>Lọc danh sách theo nhiều tiêu chí để khoanh vùng đúng nhóm khách cần xử lý</td><td>BR-02</td></tr>
+<tr><td>StR-06</td><td>Quản trị hệ thống (CDP)</td><td>Áp row-level security theo CSKH/chi nhánh/BU</td><td>BR-04</td></tr>
+</tbody>
+</table>
+<h2 id="4-solution-requirements">4. Solution Requirements</h2>
+<h3 id="41-functional-fr-h-thng-phi-lm-g">4.1 Functional (FR) — hệ thống phải làm gì</h3>
+<table>
+<thead>
+<tr><th>ID</th><th>Yêu cầu chức năng</th><th>Trace StR/BR</th><th>Ưu tiên</th></tr>
+</thead>
+<tbody>
+<tr><td>FR-01</td><td>Hiển thị <strong>6 KPI card</strong>: Tổng khách sắp rơi; CW01; CW02; CW03; CW04; CW05</td><td>StR-03 / BR-03</td><td>Must</td></tr>
+<tr><td>FR-02</td><td>Đếm "Tổng khách sắp rơi" theo <strong>distinct</strong> khách (1 khách có thể thuộc nhiều cảnh báo — BR01)</td><td>StR-03 / BR-03</td><td>Must</td></tr>
+<tr><td>FR-03</td><td>Hiển thị <strong>phân tích analytics</strong> theo 5 chiều: Chi nhánh, CSKH phụ trách, Nguồn KH, Nhóm dịch vụ, Loại cảnh báo</td><td>StR-02, StR-03 / BR-03</td><td>Must</td></tr>
+<tr><td>FR-04</td><td>Hiển thị <strong>bảng danh sách khách cảnh báo</strong> với 10 cột: Mã KH, Tên KH, SĐT, Chi nhánh, Loại cảnh báo, Ngày phát hiện, Số ngày cảnh báo, CSKH phụ trách, Trạng thái xử lý, Ngày xử lý gần nhất</td><td>StR-01 / BR-02</td><td>Must</td></tr>
+<tr><td>FR-05</td><td>Cung cấp <strong>bộ lọc</strong> 6 tiêu chí: Chi nhánh, CSKH phụ trách, Loại cảnh báo, Khoảng thời gian, Trạng thái xử lý, Nguồn khách hàng</td><td>StR-05 / BR-02</td><td>Must</td></tr>
+<tr><td>FR-06</td><td>Phân loại khách theo <strong>5 quy tắc cảnh báo CW01–CW05</strong> với ngưỡng chính xác (xem §5.1 brainstorm)</td><td>StR-01 / BR-02</td><td>Must</td></tr>
+<tr><td>FR-07</td><td>Hiển thị <strong>trạng thái xử lý</strong> theo 6 mã (N/P/C/B/R/X) và cho phép <strong>lọc</strong> theo trạng thái</td><td>StR-01, StR-05 / BR-02</td><td>Must</td></tr>
+<tr><td>FR-08</td><td>Áp <strong>row-level security</strong>: CSKH thấy khách của mình; Branch Manager thấy chi nhánh; Management/Analyst thấy BU/toàn bộ</td><td>StR-06 / BR-04</td><td>Must</td></tr>
+<tr><td>FR-09</td><td>Hiển thị <strong>mốc thời gian dữ liệu</strong> ("dữ liệu tính đến ngày …") do cập nhật theo batch hằng ngày</td><td>StR-03 / BR-03</td><td>Should</td></tr>
+<tr><td>FR-10</td><td>Loại bỏ/không hiển thị cảnh báo <strong>không còn hiệu lực</strong> sau khi khách phát sinh giao dịch mới (phản ánh BR03 ở lần refresh kế tiếp)</td><td>StR-01 / BR-02</td><td>Must</td></tr>
+</tbody>
+</table>
+<blockquote><p><strong>Ngoài phạm vi (Superset):</strong> giao việc cho CSKH và cập nhật trạng thái xử lý — thực hiện ở CRM (xem ràng buộc C-03). Dashboard chỉ đọc &amp; hiển thị.</p></blockquote>
+<h3 id="42-non-functional-nfr-rng-buc-cht-lng-o-c">4.2 Non-functional (NFR) — ràng buộc chất lượng (đo được)</h3>
+<table>
+<thead>
+<tr><th>ID</th><th>Loại</th><th>Yêu cầu</th><th>Trace</th></tr>
+</thead>
+<tbody>
+<tr><td>NFR-01</td><td>Hiệu năng</td><td>Dashboard tải &lt; <strong>3 giây</strong> (theo chuẩn CDP F5.1)</td><td>BR-03</td></tr>
+<tr><td>NFR-02</td><td>Hiệu năng</td><td>Bảng danh sách hỗ trợ phân trang/giới hạn để xử lý tới hàng chục nghìn dòng mà vẫn đạt NFR-01</td><td>BR-03</td></tr>
+<tr><td>NFR-03</td><td>Bảo mật</td><td>SSO + row-level security; CSKH không truy cập được dữ liệu khách ngoài phạm vi</td><td>BR-04</td></tr>
+<tr><td>NFR-04</td><td>Tần suất dữ liệu</td><td>Cập nhật <strong>theo ngày</strong> (batch), không yêu cầu real-time (BR02)</td><td>BR-02</td></tr>
+<tr><td>NFR-05</td><td>Tương thích</td><td>Hỗ trợ trình duyệt Chrome/Safari/Firefox/Edge 90+; hiển thị tiếng Việt (Unicode)</td><td>BR-03</td></tr>
+<tr><td>NFR-06</td><td>Chính xác dữ liệu</td><td>Chỉ tính hóa đơn trạng thái <strong>Hoàn tất</strong> (BR04) và voucher <strong>còn hiệu lực</strong> (BR05)</td><td>BR-02</td></tr>
+</tbody>
+</table>
+<h2 id="5-transition-requirements-tr">5. Transition Requirements (TR)</h2>
+<table>
+<thead>
+<tr><th>ID</th><th>Yêu cầu chuyển đổi</th><th>Trace</th></tr>
+</thead>
+<tbody>
+<tr><td>TR-01</td><td>Kết nối Superset tới tầng Gold <code>cdp_analytics</code> (ClickHouse) và cấu hình dataset cho dashboard</td><td>BR-02</td></tr>
+<tr><td>TR-02</td><td>Cấu hình row-level security trên Superset theo CSKH/chi nhánh/BU đồng bộ với phân quyền CDP</td><td>BR-04</td></tr>
+<tr><td>TR-03</td><td>Đào tạo CSKH/Manager cách đọc &amp; lọc dashboard (đối chiếu với quy trình CSKH ở CRM)</td><td>BR-02</td></tr>
+</tbody>
+</table>
+<h2 id="6-rng-buc-gi-nh">6. Ràng buộc &amp; Giả định</h2>
+<ul>
+<li><strong>Ràng buộc:</strong>
+<ul>
+<li>C-01: Công cụ trực quan hoá là <strong>Apache Superset</strong> (open source), <strong>read-only</strong> — không ghi dữ liệu.</li>
+<li>C-02: Kho dữ liệu là <strong>ClickHouse</strong>, tầng Gold <code>cdp_analytics</code> (giả định đã có sẵn — A1).</li>
+<li>C-03: <strong>Giao việc &amp; cập nhật trạng thái xử lý nằm ngoài phạm vi</strong> (thực hiện ở CRM/công cụ vận hành).</li>
+<li>C-04: Logic sinh cảnh báo (CW01–CW05) do <strong>batch/backend</strong> tính sẵn, lưu thành bản ghi cảnh báo (giả định A2 — chờ xác nhận OQ-01).</li>
+</ul>
+</li>
+<li><strong>Giả định:</strong> (kế thừa brainstorm A1–A6)
+<ul>
+<li>Tầng Gold đã có dữ liệu cần thiết; Superset chỉ đọc.</li>
+<li>Đối tượng chính ngành Beauty (Ngọc Dung, Zema) — chờ xác nhận OQ-04.</li>
+<li>"Tổng khách sắp rơi" đếm distinct khách.</li>
+</ul>
+</li>
+</ul>
+<h2 id="7-tiu-ch-thnh-cng">7. Tiêu chí thành công</h2>
+<ul>
+<li><strong>TC-01:</strong> Dashboard hiển thị đúng số lượng khách theo từng nhóm CW01–CW05 và tổng distinct, khớp với định nghĩa quy tắc (đối chiếu Acceptance Criteria AC01–AC05 của BRD). → BR-01, BR-02</li>
+<li><strong>TC-02:</strong> CSKH/TVV mở dashboard chỉ thấy khách trong phạm vi của mình; quản lý thấy đúng cấp chi nhánh/BU. → BR-04</li>
+<li><strong>TC-03:</strong> Người dùng lọc được danh sách theo cả 6 tiêu chí và kết quả phản ánh đúng dữ liệu. → BR-02</li>
+<li><strong>TC-04:</strong> Dashboard tải &lt; 3 giây với dữ liệu thực tế. → BR-03 (NFR-01)</li>
+<li><strong>TC-05 (kết quả nghiệp vụ):</strong> Sau khi triển khai, tỷ lệ khách cảnh báo được CSKH liên hệ/chăm sóc tăng và tỷ lệ tái mua cải thiện (đo qua CDP, ngoài phạm vi dashboard nhưng là mục tiêu cuối). → BR-01</li>
+</ul>
+</section>
+<section class="doc-section" id="doc-02-functions-md">
+<div class="doc-section-title">02-functions.md</div>
+<h1 id="danh-sch-chc-nng-dashboard-cnh-bo-khch-sp-ri">Danh sách chức năng — Dashboard Cảnh Báo Khách Sắp Rơi</h1>
+<blockquote><p>Mỗi chức năng decompose từ Solution Functional Requirement (FR) và trace ngược về Business Requirement (BR). Ưu tiên dùng MoSCoW (Must/Should/Could/Won't). Trạng thái mặc định: Đề xuất. Phạm vi: dashboard Superset read-only đọc tầng Gold <code>cdp_analytics</code>.</p></blockquote>
+<h2 id="module-tng-quan-kpi">Module: Tổng quan &amp; KPI</h2>
+<table>
+<thead>
+<tr><th>Mã</th><th>Chức năng</th><th>Mô tả</th><th>Trace FR/BR</th><th>Ưu tiên</th><th>Nguồn</th><th>Trạng thái</th></tr>
+</thead>
+<tbody>
+<tr><td>F01</td><td>KPI tổng quan khách sắp rơi</td><td>Hiển thị 6 KPI card: Tổng khách sắp rơi + 5 chỉ số theo CW01–CW05</td><td>FR-01, BR-03</td><td>Must</td><td>Management</td><td>Đề xuất</td></tr>
+<tr><td>F02</td><td>Đếm distinct khách sắp rơi</td><td>"Tổng khách sắp rơi" đếm distinct khách (1 khách có thể nhiều cảnh báo - BR01)</td><td>FR-02, BR-03</td><td>Must</td><td>Management</td><td>Đề xuất</td></tr>
+<tr><td>F03</td><td>Hiển thị mốc dữ liệu</td><td>Thông báo "dữ liệu tính đến ngày …" do cập nhật batch hằng ngày</td><td>FR-09, BR-03</td><td>Should</td><td>Management</td><td>Đề xuất</td></tr>
+</tbody>
+</table>
+<h2 id="module-phn-tch-analytics">Module: Phân tích (Analytics)</h2>
+<table>
+<thead>
+<tr><th>Mã</th><th>Chức năng</th><th>Mô tả</th><th>Trace FR/BR</th><th>Ưu tiên</th><th>Nguồn</th><th>Trạng thái</th></tr>
+</thead>
+<tbody>
+<tr><td>F04</td><td>Phân tích theo Chi nhánh</td><td>Biểu đồ thống kê khách cảnh báo theo chi nhánh</td><td>FR-03, BR-03</td><td>Must</td><td>Branch Manager</td><td>Đề xuất</td></tr>
+<tr><td>F05</td><td>Phân tích theo CSKH phụ trách</td><td>Thống kê theo nhân viên CSKH/TVV phụ trách</td><td>FR-03, BR-03</td><td>Must</td><td>Branch Manager</td><td>Đề xuất</td></tr>
+<tr><td>F06</td><td>Phân tích theo Nguồn khách hàng</td><td>Thống kê theo nguồn khách (lead source/channel)</td><td>FR-03, BR-03</td><td>Should</td><td>Management</td><td>Đề xuất</td></tr>
+<tr><td>F07</td><td>Phân tích theo Nhóm dịch vụ</td><td>Thống kê theo nhóm dịch vụ</td><td>FR-03, BR-03</td><td>Should</td><td>Management</td><td>Đề xuất</td></tr>
+<tr><td>F08</td><td>Phân tích theo Loại cảnh báo</td><td>Thống kê phân bố theo CW01–CW05</td><td>FR-03, BR-03</td><td>Must</td><td>Management</td><td>Đề xuất</td></tr>
+</tbody>
+</table>
+<h2 id="module-danh-sch-khch-cnh-bo">Module: Danh sách khách cảnh báo</h2>
+<table>
+<thead>
+<tr><th>Mã</th><th>Chức năng</th><th>Mô tả</th><th>Trace FR/BR</th><th>Ưu tiên</th><th>Nguồn</th><th>Trạng thái</th></tr>
+</thead>
+<tbody>
+<tr><td>F09</td><td>Bảng danh sách khách cảnh báo</td><td>Bảng 10 cột: Mã KH, Tên, SĐT, Chi nhánh, Loại CB, Ngày phát hiện, Số ngày CB, CSKH, Trạng thái, Ngày xử lý gần nhất</td><td>FR-04, BR-02</td><td>Must</td><td>CSKH/TVV</td><td>Đề xuất</td></tr>
+<tr><td>F10</td><td>Hiển thị trạng thái xử lý</td><td>Cột trạng thái theo 6 mã N/P/C/B/R/X (đọc từ dữ liệu)</td><td>FR-07, BR-02</td><td>Must</td><td>CSKH/TVV</td><td>Đề xuất</td></tr>
+<tr><td>F11</td><td>Phân trang/giới hạn danh sách</td><td>Hỗ trợ tải nhanh khi danh sách tới hàng chục nghìn dòng</td><td>FR-04, NFR-02</td><td>Should</td><td>CSKH/TVV</td><td>Đề xuất</td></tr>
+</tbody>
+</table>
+<h2 id="module-b-lc">Module: Bộ lọc</h2>
+<table>
+<thead>
+<tr><th>Mã</th><th>Chức năng</th><th>Mô tả</th><th>Trace FR/BR</th><th>Ưu tiên</th><th>Nguồn</th><th>Trạng thái</th></tr>
+</thead>
+<tbody>
+<tr><td>F12</td><td>Lọc theo Chi nhánh</td><td>Bộ lọc chi nhánh</td><td>FR-05, BR-02</td><td>Must</td><td>Mọi vai trò</td><td>Đề xuất</td></tr>
+<tr><td>F13</td><td>Lọc theo CSKH phụ trách</td><td>Bộ lọc nhân viên CSKH</td><td>FR-05, BR-02</td><td>Must</td><td>Mọi vai trò</td><td>Đề xuất</td></tr>
+<tr><td>F14</td><td>Lọc theo Loại cảnh báo</td><td>Bộ lọc CW01–CW05</td><td>FR-05, BR-02</td><td>Must</td><td>Mọi vai trò</td><td>Đề xuất</td></tr>
+<tr><td>F15</td><td>Lọc theo Khoảng thời gian</td><td>Bộ lọc theo ngày phát hiện</td><td>FR-05, BR-02</td><td>Must</td><td>Mọi vai trò</td><td>Đề xuất</td></tr>
+<tr><td>F16</td><td>Lọc theo Trạng thái xử lý</td><td>Bộ lọc theo mã N/P/C/B/R/X</td><td>FR-05, FR-07, BR-02</td><td>Must</td><td>Mọi vai trò</td><td>Đề xuất</td></tr>
+<tr><td>F17</td><td>Lọc theo Nguồn khách hàng</td><td>Bộ lọc theo nguồn khách</td><td>FR-05, BR-02</td><td>Should</td><td>Mọi vai trò</td><td>Đề xuất</td></tr>
+</tbody>
+</table>
+<h2 id="module-phn-loi-cnh-bo-logic-nghip-v">Module: Phân loại cảnh báo (logic nghiệp vụ)</h2>
+<table>
+<thead>
+<tr><th>Mã</th><th>Chức năng</th><th>Mô tả</th><th>Trace FR/BR</th><th>Ưu tiên</th><th>Nguồn</th><th>Trạng thái</th></tr>
+</thead>
+<tbody>
+<tr><td>F18</td><td>Quy tắc cảnh báo CW01–CW05</td><td>Phân loại khách theo 5 quy tắc với ngưỡng chính xác (3/7/14/30 ngày, 2.000.000 VNĐ); chỉ tính bill Hoàn tất &amp; voucher hiệu lực</td><td>FR-06, NFR-06, BR-02</td><td>Must</td><td>CSKH/TVV</td><td>Đề xuất</td></tr>
+<tr><td>F19</td><td>Loại cảnh báo hết hiệu lực</td><td>Không hiển thị cảnh báo đã hết hiệu lực sau khi khách phát sinh giao dịch mới (BR03)</td><td>FR-10, BR-02</td><td>Must</td><td>CSKH/TVV</td><td>Đề xuất</td></tr>
+</tbody>
+</table>
+<h2 id="module-bo-mt-truy-cp">Module: Bảo mật &amp; truy cập</h2>
+<table>
+<thead>
+<tr><th>Mã</th><th>Chức năng</th><th>Mô tả</th><th>Trace FR/BR</th><th>Ưu tiên</th><th>Nguồn</th><th>Trạng thái</th></tr>
+</thead>
+<tbody>
+<tr><td>F20</td><td>Row-level security theo vai trò</td><td>CSKH thấy khách của mình; Branch Manager thấy chi nhánh; Management/Analyst thấy BU/toàn bộ</td><td>FR-08, NFR-03, BR-04</td><td>Must</td><td>Quản trị CDP</td><td>Đề xuất</td></tr>
+</tbody>
+</table>
+</section>
+<section class="doc-section" id="doc-03-overview-md">
+<div class="doc-section-title">03-overview.md</div>
+<h1 id="tng-quan-mn-hnh-dashboard-cnh-bo-khch-sp-ri">Tổng quan màn hình — Dashboard Cảnh Báo Khách Sắp Rơi</h1>
+<blockquote><p>App = 1 dashboard Superset (read-only) gồm 2 tab/màn: <strong>Tổng quan</strong> và <strong>Danh sách khách cảnh báo</strong>. Logic phân loại cảnh báo (F18), loại cảnh báo hết hiệu lực (F19) và row-level security (F20) là cross-cutting — áp cho cả 2 màn.</p></blockquote>
+<h2 id="danh-sch-mn-hnh">Danh sách màn hình</h2>
+<table>
+<thead>
+<tr><th>Mã</th><th>Màn hình</th><th>Nhóm</th><th>Chức năng liên quan</th><th>Mô tả ngắn</th></tr>
+</thead>
+<tbody>
+<tr><td>S01</td><td>Tổng quan cảnh báo</td><td>CanhBaoKhachSapRoi</td><td>F01, F02, F03, F04, F05, F06, F07, F08, F18, F19, F20</td><td>Tab tổng quan: 6 KPI card + biểu đồ phân tích đa chiều (chi nhánh, CSKH, nguồn KH, nhóm DV, loại cảnh báo)</td></tr>
+<tr><td>S02</td><td>Danh sách khách cảnh báo</td><td>CanhBaoKhachSapRoi</td><td>F09, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20</td><td>Tab danh sách: bảng 10 cột + 6 bộ lọc; hiển thị trạng thái xử lý (read-only)</td></tr>
+</tbody>
+</table>
+<h2 id="s-iu-hng">Sơ đồ điều hướng</h2>
+<pre><code>[Đăng nhập Superset / SSO]
+          │  (áp row-level security theo vai trò - F20)
+          v
+[Dashboard: Cảnh Báo Khách Sắp Rơi]
+   ├── Tab S01: Tổng quan cảnh báo  (KPI + Analytics)
+   └── Tab S02: Danh sách khách cảnh báo  (Bảng + Bộ lọc)
+        (bộ lọc cấp dashboard áp đồng thời cho cả 2 tab)</code></pre>
+<h2 id="map-chc-nng-mn-hnh">Map chức năng ↔ màn hình</h2>
+<table>
+<thead>
+<tr><th>Chức năng</th><th>Màn hình</th></tr>
+</thead>
+<tbody>
+<tr><td>F01</td><td>S01</td></tr>
+<tr><td>F02</td><td>S01</td></tr>
+<tr><td>F03</td><td>S01</td></tr>
+<tr><td>F04</td><td>S01</td></tr>
+<tr><td>F05</td><td>S01</td></tr>
+<tr><td>F06</td><td>S01</td></tr>
+<tr><td>F07</td><td>S01</td></tr>
+<tr><td>F08</td><td>S01</td></tr>
+<tr><td>F09</td><td>S02</td></tr>
+<tr><td>F10</td><td>S02</td></tr>
+<tr><td>F11</td><td>S02</td></tr>
+<tr><td>F12</td><td>S02</td></tr>
+<tr><td>F13</td><td>S02</td></tr>
+<tr><td>F14</td><td>S02</td></tr>
+<tr><td>F15</td><td>S02</td></tr>
+<tr><td>F16</td><td>S02</td></tr>
+<tr><td>F17</td><td>S02</td></tr>
+<tr><td>F18</td><td>S01, S02</td></tr>
+<tr><td>F19</td><td>S01, S02</td></tr>
+<tr><td>F20</td><td>S01, S02</td></tr>
+</tbody>
+</table>
+</section>
+<section class="doc-section" id="doc-CanhBaoKhachSapRoi-DanhSach-ascii-screen-md">
+<div class="doc-section-title">CanhBaoKhachSapRoi/DanhSach/ascii-screen.md</div>
+<h1 id="wireframe-danh-sch-khch-cnh-bo-s02">Wireframe — Danh sách khách cảnh báo (S02)</h1>
+<pre><code>+--------------------------------------------------------------------------------------+
+| Dashboard: Cảnh Báo Khách Sắp Rơi                                    [Người dùng ▾]   |
++--------------------------------------------------------------------------------------+
+| ( Tổng quan )  ( • Danh sách khách cảnh báo )         Dữ liệu tính đến: 11/06/2026     |
++--------------------------------------------------------------------------------------+
+| Bộ lọc:  [Chi nhánh ▾] [CSKH ▾] [Loại CB ▾] [Khoảng TG ▾] [Trạng thái ▾] [Nguồn KH ▾] |
+|                                                                       [Đặt lại lọc]    |
++--------------------------------------------------------------------------------------+
+| Tổng: 1.248 khách cảnh báo                          Sắp xếp: [Số ngày CB ↓]  Trang 1/25|
++------+----------+-----------+--------+--------+---------+--------+--------+------+-------+
+| Mã KH| Tên KH   | SĐT       |Chi nhánh|Loại CB|Ngày PH  |Số ngày |CSKH    |T.Thái|Ngày XL|
++------+----------+-----------+--------+--------+---------+--------+--------+------+-------+
+|KH1001|Nguyễn A  |09xx…345   | CN A   | CW03   |28/05/26 |  14    |NV.An   |  N   |  —    |
+|KH1002|Trần B    |09xx…678   | CN A   | CW02   |04/06/26 |   7    |NV.An   |  P   |10/06  |
+|KH1003|Lê C      |09xx…012   | CN B   | CW05   |12/05/26 |  30    |NV.Bình |  C   |09/06  |
+|KH1004|Phạm D    |09xx…234   | CN B   | CW01   |08/06/26 |   3    |NV.Bình |  N   |  —    |
+| …    | …        | …         | …      | …      | …       | …      | …      | …    | …     |
++------+----------+-----------+--------+--------+---------+--------+--------+------+-------+
+|                                              [« Trước]  1 2 3 … 25  [Sau »]  [50/trang ▾]|
++--------------------------------------------------------------------------------------+
+Chú giải trạng thái: N Chưa xử lý · P Đang xử lý · C Đã liên hệ · B Đã đặt lịch · R Đã quay lại · X Bỏ qua</code></pre>
+<p>Chú thích các thành phần:</p>
+<ul>
+<li><strong>Tab bar (Tổng quan / Danh sách):</strong> chuyển S01↔S02; bộ lọc cấp dashboard áp chung cả 2 tab.</li>
+<li><strong>Nhãn "Dữ liệu tính đến":</strong> mốc batch hằng ngày (read-only).</li>
+<li><strong>Thanh bộ lọc (6 tiêu chí):</strong> Chi nhánh, CSKH, Loại CB, Khoảng thời gian (theo ngày phát hiện), Trạng thái xử lý, Nguồn KH (F12–F17); "Đặt lại lọc" về mặc định.</li>
+<li><strong>Dòng tóm tắt:</strong> tổng số khách cảnh báo sau lọc + control sắp xếp + chỉ số trang.</li>
+<li><strong>Bảng 10 cột (F09):</strong> mỗi dòng = 1 bản ghi cảnh báo; cột "Số ngày cảnh báo" dùng để ưu tiên; cột "Trạng thái xử lý" (F10) chỉ đọc, 6 mã N/P/C/B/R/X.</li>
+<li><strong>Phân trang/giới hạn (F11):</strong> điều hướng trang + chọn cỡ trang; đảm bảo tải nhanh khi hàng chục nghìn dòng (NFR-02).</li>
+<li><strong>Phạm vi dữ liệu:</strong> đã áp row-level security (F20); cảnh báo hết hiệu lực không hiển thị (F19).</li>
+<li><strong>Read-only:</strong> không có nút giao việc/cập nhật trạng thái (thực hiện ở CRM).</li>
+</ul>
+</section>
+<section class="doc-section" id="doc-CanhBaoKhachSapRoi-DanhSach-brainstorm-md">
+<div class="doc-section-title">CanhBaoKhachSapRoi/DanhSach/brainstorm.md</div>
+<h1 id="brainstorm-danh-sch-khch-cnh-bo-s02">Brainstorm — Danh sách khách cảnh báo (S02)</h1>
+<h2 id="mc-ch-mn-hnh">Mục đích màn hình</h2>
+<p>Đây là tab <strong>hành động</strong>: CSKH/TVV (và quản lý) xem bảng chi tiết từng khách đang ở nhóm cảnh báo trong phạm vi vai trò, lọc theo nhiều tiêu chí để khoanh vùng đúng nhóm khách cần chăm sóc, rồi đọc thông tin liên hệ (SĐT, loại cảnh báo, số ngày cảnh báo) để chủ động liên hệ. Hành động chăm sóc &amp; cập nhật trạng thái thực hiện ở CRM — dashboard chỉ <strong>đọc &amp; hiển thị</strong>.</p>
+<h2 id="thnh-phn-hnh-vi">Thành phần &amp; hành vi</h2>
+<ul>
+<li><strong>Bảng danh sách 10 cột</strong> (F09): Mã KH, Tên KH, SĐT, Chi nhánh, Loại cảnh báo, Ngày phát hiện, Số ngày cảnh báo, CSKH phụ trách, Trạng thái xử lý, Ngày xử lý gần nhất.</li>
+<li><strong>Cột Trạng thái xử lý</strong> (F10): hiển thị 6 mã N/P/C/B/R/X (đọc từ dữ liệu, không sửa được trên dashboard).</li>
+<li><strong>Phân trang/giới hạn</strong> (F11): xử lý tới hàng chục nghìn dòng mà vẫn đạt &lt; 3s; phân trang hoặc giới hạn + sắp xếp.</li>
+<li><strong>Bộ lọc cấp dashboard (6 tiêu chí, dùng chung với tab Tổng quan)</strong> (F12–F17): Chi nhánh, CSKH phụ trách, Loại cảnh báo, Khoảng thời gian (theo ngày phát hiện), Trạng thái xử lý, Nguồn khách hàng.</li>
+<li><strong>Sắp xếp cột:</strong> ưu tiên theo "Số ngày cảnh báo" giảm dần (khách cảnh báo lâu cần ưu tiên).</li>
+<li><strong>Cross-cutting:</strong> F18 (logic CW do batch tính sẵn), F19 (loại cảnh báo hết hiệu lực), F20 (row-level security).</li>
+</ul>
+<h2 id="trng-thi-edge-case">Trạng thái &amp; edge case</h2>
+<ul>
+<li><strong>Loading:</strong> skeleton rows khi truy vấn ClickHouse.</li>
+<li><strong>Rỗng:</strong> phạm vi/bộ lọc không có khách → bảng hiển thị "Không có khách cảnh báo phù hợp".</li>
+<li><strong>Lỗi:</strong> query lỗi/timeout (NFR-01 &lt; 3s, NFR-02 phân trang) → thông báo lỗi tải, gợi ý thử lại/thu hẹp lọc.</li>
+<li><strong>Không có quyền:</strong> Superset chặn nếu không đăng nhập SSO / vai trò không hợp lệ.</li>
+<li><strong>Trạng thái kết thúc (R/X):</strong> vẫn có thể hiển thị nếu lọc theo trạng thái; mặc định danh sách tập trung khách còn cần xử lý (N/P/C/B) — chốt khi build.</li>
+<li><strong>Dữ liệu dài:</strong> tên KH/CSKH dài → cắt "…" + tooltip; SĐT giữ nguyên định dạng.</li>
+</ul>
+<h2 id="cu-hi-m">Câu hỏi mở</h2>
+<ul>
+<li>OQ-01: Bản ghi cảnh báo &amp; trạng thái nằm ở bảng/dataset nào trong <code>cdp_analytics</code>? Trạng thái N/P/C/B/R/X lấy từ trường nào?</li>
+<li>OQ-02: "Nguồn khách hàng" lấy từ trường nào, danh mục giá trị (cho bộ lọc F17)?</li>
+<li>OQ-05: "Số ngày cảnh báo" tính từ <strong>ngày phát hiện</strong> hay từ mốc điều kiện CW? (ảnh hưởng cột &amp; sắp xếp)</li>
+<li>Mặc định danh sách có lọc sẵn loại bỏ trạng thái kết thúc R/X không?</li>
+<li>Có cần che/ẩn một phần SĐT theo vai trò (PII) không?</li>
+<li>Cỡ trang mặc định (vd 50/100 dòng) và cho phép đổi không?</li>
+</ul>
+</section>
+<section class="doc-section" id="doc-CanhBaoKhachSapRoi-DanhSach-design-spec-md">
+<div class="doc-section-title">CanhBaoKhachSapRoi/DanhSach/design-spec.md</div>
+<h1 id="design-spec-danh-sch-khch-cnh-bo-m-mn-s02">Design Spec — Danh sách khách cảnh báo (Mã màn: S02)</h1>
+<h2 id="1-tng-quan-ux">1. Tổng quan UX</h2>
+<ul>
+<li>Mục tiêu UX: <strong>quét nhanh &amp; hành động</strong> — CSKH lướt danh sách, ưu tiên khách cảnh báo lâu, lấy nhanh thông tin liên hệ; cảm giác kiểm soát (lọc/sắp xếp dễ), tin cậy (đúng phạm vi, biết mốc dữ liệu).</li>
+<li>Thiết bị mục tiêu: <strong>Web / Desktop</strong> (bảng nhiều cột cần màn rộng); đọc được trên tablet ngang (cuộn ngang nếu cần).</li>
+<li>User flow tóm tắt: [Tab Tổng quan đọc tình hình] → [Tab <strong>Danh sách</strong> (màn này) khoanh vùng &amp; lấy thông tin] → [Liên hệ/cập nhật ở CRM].</li>
+</ul>
+<h2 id="2-cu-trc-layout-anatomy">2. Cấu trúc layout (anatomy)</h2>
+<ul>
+<li><strong>Header:</strong> Tên dashboard; menu người dùng; nhãn "Dữ liệu tính đến: dd/MM/yyyy".</li>
+<li><strong>Tab bar:</strong> "Tổng quan" và "Danh sách khách cảnh báo" (active).</li>
+<li><strong>Thanh bộ lọc (cấp dashboard, dùng chung 2 tab):</strong> 6 control — Chi nhánh, CSKH phụ trách, Loại cảnh báo, Khoảng thời gian, Trạng thái xử lý, Nguồn khách hàng; nút "Đặt lại lọc".</li>
+<li><strong>Dòng tóm tắt trên bảng:</strong> tổng số khách cảnh báo sau lọc; control sắp xếp; chỉ số trang.</li>
+<li><strong>Body — bảng dữ liệu:</strong> 10 cột; mỗi dòng = 1 bản ghi cảnh báo; cột Trạng thái dùng chỉ dấu/nhãn dễ phân biệt; cột Số ngày cảnh báo nhấn nhẹ để ưu tiên.</li>
+<li><strong>Footer bảng:</strong> điều hướng phân trang + chọn cỡ trang; chú giải 6 mã trạng thái.</li>
+</ul>
+<h2 id="3-component-d-liu">3. Component &amp; dữ liệu</h2>
+<table>
+<thead>
+<tr><th>Component</th><th>Loại</th><th>Mô tả / Logic</th><th>Ràng buộc (validation)</th><th>Trace</th></tr>
+</thead>
+<tbody>
+<tr><td>Bảng danh sách</td><td>Data table</td><td>10 cột; 1 dòng = 1 cảnh báo</td><td>Đủ 10 cột; khách đa CW → nhiều dòng</td><td>R-S02-01, R-S02-02</td></tr>
+<tr><td>Cột Trạng thái xử lý</td><td>Badge/Tag (read)</td><td>6 mã N/P/C/B/R/X từ dữ liệu</td><td>Có chú giải; không sửa được</td><td>R-S02-03</td></tr>
+<tr><td>Cột Số ngày cảnh báo</td><td>Number</td><td>Ngày phát hiện → mốc dữ liệu</td><td>Số nguyên ≥ 0; dùng sắp xếp mặc định</td><td>R-S02-04</td></tr>
+<tr><td>Sắp xếp cột</td><td>Sort control</td><td>Mặc định Số ngày CB giảm dần</td><td>Đổi cột → thứ tự cập nhật</td><td>R-S02-06</td></tr>
+<tr><td>Phân trang</td><td>Pagination</td><td>Trang + cỡ trang</td><td>Tải nhanh dữ liệu lớn; trang vượt → về trang hợp lệ</td><td>R-S02-05, R-S02-N02</td></tr>
+<tr><td>Bộ lọc Chi nhánh</td><td>Filter (select)</td><td>Lọc theo chi nhánh</td><td>Áp đồng thời; refresh &lt; 3s</td><td>R-S02-07</td></tr>
+<tr><td>Bộ lọc CSKH</td><td>Filter (select)</td><td>Lọc theo CSKH phụ trách</td><td>—</td><td>R-S02-08</td></tr>
+<tr><td>Bộ lọc Loại CB</td><td>Filter (multi)</td><td>CW01–CW05</td><td>Chọn 1+</td><td>R-S02-09</td></tr>
+<tr><td>Bộ lọc Khoảng thời gian</td><td>Date range</td><td>Theo ngày phát hiện</td><td>Từ ≤ Đến</td><td>R-S02-10</td></tr>
+<tr><td>Bộ lọc Trạng thái</td><td>Filter (multi)</td><td>N/P/C/B/R/X</td><td>Chọn 1+</td><td>R-S02-11</td></tr>
+<tr><td>Bộ lọc Nguồn KH</td><td>Filter (select)</td><td>Theo nguồn khách</td><td>—</td><td>R-S02-12</td></tr>
+<tr><td>Đặt lại lọc</td><td>Secondary CTA</td><td>Về mặc định + refresh</td><td>—</td><td>R-S02-13</td></tr>
+</tbody>
+</table>
+<h2 id="4-trng-thi-giao-din-ui-states">4. Trạng thái giao diện (UI States)</h2>
+<ul>
+<li>⚪ Empty: phạm vi/bộ lọc không có dòng → bảng hiển thị "Không có khách cảnh báo phù hợp"; giữ thanh bộ lọc để điều chỉnh.</li>
+<li>🔄 Loading: skeleton rows trong vùng bảng; giữ header cột &amp; layout, không nhảy.</li>
+<li>🔴 Error: query lỗi/timeout (vượt 3s) → khối lỗi tải thay phần thân bảng, nút "Thử lại" + gợi ý thu hẹp bộ lọc; giữ nguyên giá trị lọc.</li>
+<li>🟢 Success: bảng đầy đủ dòng, tổng số dòng, phân trang, mốc dữ liệu; chuyển mượt khi đổi lọc/trang.</li>
+</ul>
+<h2 id="5-cta-copywriting-microcopy">5. CTA &amp; Copywriting (microcopy)</h2>
+<ul>
+<li>CTA Primary: <code>Đặt lại lọc</code> · CTA Secondary: <code>Thử lại</code> (khi lỗi).</li>
+<li>Title: <code>Danh sách khách cảnh báo</code> · Helper mốc dữ liệu: <code>Dữ liệu tính đến: 11/06/2026</code></li>
+<li>Tiêu đề cột: <code>Mã KH</code>, <code>Tên KH</code>, <code>SĐT</code>, <code>Chi nhánh</code>, <code>Loại cảnh báo</code>, <code>Ngày phát hiện</code>, <code>Số ngày cảnh báo</code>, <code>CSKH phụ trách</code>, <code>Trạng thái xử lý</code>, <code>Ngày xử lý gần nhất</code>.</li>
+<li>Chú giải trạng thái: <code>N Chưa xử lý · P Đang xử lý · C Đã liên hệ · B Đã đặt lịch · R Đã quay lại · X Bỏ qua</code>.</li>
+<li>Tóm tắt: <code>Tổng: {n} khách cảnh báo</code> · Empty: <code>Không có khách cảnh báo phù hợp với bộ lọc hiện tại.</code></li>
+<li>Error: <code>Không tải được danh sách. Vui lòng thử lại hoặc thu hẹp bộ lọc.</code></li>
+</ul>
+<h2 id="6-edge-case-x-l-ux">6. Edge case (xử lý UX)</h2>
+<ul>
+<li>Tên KH/CSKH/Chi nhánh dài → cắt "…" + tooltip đầy đủ khi hover.</li>
+<li>Dòng nhiều, dữ liệu lớn → ưu tiên phân trang phía máy chủ; tránh load toàn bộ gây chậm.</li>
+<li>Khách đa cảnh báo (nhiều dòng) → giữ Mã KH/Tên/SĐT lặp lại nhất quán; có thể gợi ý nhóm theo khách (chốt khi build).</li>
+<li>Trạng thái kết thúc R/X → mặc định có thể ẩn khỏi danh sách "cần xử lý" (chốt OQ — đang để hiển thị nếu lọc theo trạng thái).</li>
+<li>SĐT là PII → cân nhắc che một phần tuỳ vai trò (cần xác nhận); hiển thị nhất quán định dạng.</li>
+<li>Đổi nhiều lọc liên tiếp → chỉ giữ truy vấn cuối, loading nhẹ thay vì xoá trắng bảng.</li>
+</ul>
+<h2 id="7-ghi-ch-cho-designer">7. Ghi chú cho Designer</h2>
+<ul>
+<li>Accessibility: cột Trạng thái không chỉ dùng màu để phân biệt (kèm mã chữ/nhãn); tương phản đủ; thứ tự focus: bộ lọc → sắp xếp → bảng → phân trang; header cột cố định khi cuộn dọc nếu khả thi.</li>
+<li>Mật độ thông tin: bảng nhiều cột — ưu tiên dễ quét, căn lề số (Số ngày, Ngày) hợp lý; cho phép cuộn ngang gọn trên màn nhỏ.</li>
+<li>Animation/transition: chuyển trang/đổi lọc dùng fade nhẹ, tránh giật; loading rõ ràng cho dữ liệu lớn.</li>
+<li>Read-only: tuyệt đối không có nút giao việc/sửa trạng thái trên bảng — tránh hiểu nhầm phạm vi (các thao tác đó ở CRM).</li>
+<li>Token màu/typography: tuân design system chung của dự án (không tự định mã màu/font ở đây).</li>
+</ul>
+</section>
+<section class="doc-section" id="doc-CanhBaoKhachSapRoi-DanhSach-srs-md">
+<div class="doc-section-title">CanhBaoKhachSapRoi/DanhSach/srs.md</div>
+<h1 id="c-t-yu-cu-danh-sch-khch-cnh-bo-m-mn-s02">Đặc tả yêu cầu — Danh sách khách cảnh báo (Mã màn: S02)</h1>
+<h2 id="chc-nng-truy-vt-ngun">Chức năng &amp; truy vết nguồn</h2>
+<p>Màn phục vụ: <strong>F09</strong> (bảng 10 cột), <strong>F10</strong> (trạng thái xử lý), <strong>F11</strong> (phân trang), <strong>F12–F17</strong> (6 bộ lọc), cross-cutting <strong>F18, F19, F20</strong>. Trace lên: F09→FR-04→BR-02 · F10→FR-07→BR-02 · F11→FR-04/NFR-02 · F12–F17→FR-05→BR-02 (F16 thêm FR-07) · F18→FR-06/NFR-06→BR-02 · F19→FR-10→BR-02 · F20→FR-08/NFR-03→BR-04. Bộ lọc cấp dashboard (F12–F17) đặc tả tại màn này và <strong>áp đồng thời</strong> cho cả tab Tổng quan (S01).</p>
+<h2 id="yu-cu-chc-nng-functional">Yêu cầu chức năng (Functional)</h2>
+<table>
+<thead>
+<tr><th>Mã</th><th>Yêu cầu (hệ thống phải...)</th><th>Trace F/FR</th><th>Acceptance criteria (đo được)</th><th>Ưu tiên</th></tr>
+</thead>
+<tbody>
+<tr><td>R-S02-01</td><td>Hiển thị bảng danh sách khách cảnh báo với đúng 10 cột</td><td>F09 / FR-04</td><td>Đủ 10 cột: Mã KH, Tên KH, SĐT, Chi nhánh, Loại CB, Ngày phát hiện, Số ngày CB, CSKH, Trạng thái, Ngày xử lý gần nhất</td><td>Must</td></tr>
+<tr><td>R-S02-02</td><td>Mỗi dòng = 1 bản ghi cảnh báo; 1 khách trúng nhiều CW hiển thị nhiều dòng</td><td>F09, F18 / FR-04</td><td>Khách có 2 cảnh báo → 2 dòng, mỗi dòng đúng loại CW</td><td>Must</td></tr>
+<tr><td>R-S02-03</td><td>Hiển thị cột Trạng thái xử lý theo 6 mã N/P/C/B/R/X (đọc từ dữ liệu)</td><td>F10 / FR-07</td><td>Mỗi dòng hiện đúng mã trạng thái nguồn; có chú giải nghĩa 6 mã</td><td>Must</td></tr>
+<tr><td>R-S02-04</td><td>Tính &amp; hiển thị "Số ngày cảnh báo" cho mỗi dòng</td><td>F09 / FR-04</td><td>Giá trị = số ngày từ ngày phát hiện đến mốc dữ liệu (chốt OQ-05); số nguyên ≥ 0</td><td>Must</td></tr>
+<tr><td>R-S02-05</td><td>Hỗ trợ phân trang/giới hạn danh sách</td><td>F11 / FR-04, NFR-02</td><td>Có điều hướng trang + cỡ trang; tải nhanh với hàng chục nghìn dòng</td><td>Should</td></tr>
+<tr><td>R-S02-06</td><td>Cho sắp xếp danh sách (mặc định Số ngày cảnh báo giảm dần)</td><td>F09 / FR-04</td><td>Đổi cột/chiều sắp xếp → thứ tự dòng cập nhật đúng</td><td>Should</td></tr>
+<tr><td>R-S02-07</td><td>Lọc theo Chi nhánh</td><td>F12 / FR-05</td><td>Chọn chi nhánh → bảng chỉ còn dòng thuộc chi nhánh đó</td><td>Must</td></tr>
+<tr><td>R-S02-08</td><td>Lọc theo CSKH phụ trách</td><td>F13 / FR-05</td><td>Chọn CSKH → bảng chỉ còn khách của CSKH đó</td><td>Must</td></tr>
+<tr><td>R-S02-09</td><td>Lọc theo Loại cảnh báo (CW01–CW05)</td><td>F14 / FR-05</td><td>Chọn 1+ loại → bảng chỉ còn dòng loại đó</td><td>Must</td></tr>
+<tr><td>R-S02-10</td><td>Lọc theo Khoảng thời gian (theo ngày phát hiện)</td><td>F15 / FR-05</td><td>Chọn khoảng → chỉ còn cảnh báo phát hiện trong khoảng</td><td>Must</td></tr>
+<tr><td>R-S02-11</td><td>Lọc theo Trạng thái xử lý (N/P/C/B/R/X)</td><td>F16 / FR-05, FR-07</td><td>Chọn 1+ trạng thái → bảng chỉ còn dòng trạng thái đó</td><td>Must</td></tr>
+<tr><td>R-S02-12</td><td>Lọc theo Nguồn khách hàng</td><td>F17 / FR-05</td><td>Chọn nguồn → bảng chỉ còn khách thuộc nguồn đó</td><td>Should</td></tr>
+<tr><td>R-S02-13</td><td>Áp đồng thời nhiều bộ lọc + nút "Đặt lại lọc"</td><td>F12–F17 / FR-05</td><td>Kết hợp lọc cho giao kết quả; "Đặt lại" trả mặc định; refresh &lt; 3s</td><td>Must</td></tr>
+<tr><td>R-S02-14</td><td>Không hiển thị cảnh báo đã hết hiệu lực</td><td>F19 / FR-10</td><td>Khách phát sinh giao dịch mới → dòng biến mất ở lần refresh kế</td><td>Must</td></tr>
+</tbody>
+</table>
+<h2 id="yu-cu-phi-chc-nng-non-functional">Yêu cầu phi chức năng (Non-functional)</h2>
+<table>
+<thead>
+<tr><th>Mã</th><th>Loại</th><th>Yêu cầu đo được</th><th>Trace</th></tr>
+</thead>
+<tbody>
+<tr><td>R-S02-N01</td><td>Hiệu năng</td><td>Bảng tải/đổi lọc &lt; 3 giây với dữ liệu thực tế</td><td>NFR-01 / BR-03</td></tr>
+<tr><td>R-S02-N02</td><td>Hiệu năng</td><td>Phân trang/giới hạn xử lý tới hàng chục nghìn dòng vẫn đạt N01</td><td>F11 / NFR-02</td></tr>
+<tr><td>R-S02-N03</td><td>Bảo mật</td><td>Row-level security: chỉ hiển thị dòng trong phạm vi vai trò</td><td>F20 / NFR-03, BR-04</td></tr>
+<tr><td>R-S02-N04</td><td>Chính xác dữ liệu</td><td>Chỉ tính hóa đơn <strong>Hoàn tất</strong> &amp; voucher <strong>còn hiệu lực</strong> khi sinh cảnh báo</td><td>F18 / NFR-06, BR-02</td></tr>
+<tr><td>R-S02-N05</td><td>Tần suất dữ liệu</td><td>Dữ liệu cập nhật theo batch hằng ngày; không real-time</td><td>NFR-04 / BR-02</td></tr>
+<tr><td>R-S02-N06</td><td>Tương thích</td><td>Hiển thị đúng trên Chrome/Safari/Firefox/Edge 90+; tiếng Việt Unicode</td><td>NFR-05 / BR-03</td></tr>
+</tbody>
+</table>
+<h2 id="quy-tc-nghip-v">Quy tắc nghiệp vụ</h2>
+<ul>
+<li>1 khách có thể trúng nhiều CW (BR01) → nhiều dòng trong bảng (khác với KPI "Tổng" đếm distinct ở S01).</li>
+<li>Trạng thái xử lý 6 mã: <strong>N</strong> Chưa xử lý · <strong>P</strong> Đang xử lý · <strong>C</strong> Đã liên hệ · <strong>B</strong> Đã đặt lịch · <strong>R</strong> Đã quay lại (kết thúc) · <strong>X</strong> Bỏ qua (kết thúc). Vòng đời do CRM/batch điều khiển; dashboard chỉ phản ánh.</li>
+<li>Cảnh báo hết hiệu lực (khách có giao dịch mới — hóa đơn Hoàn tất) → loại ở lần refresh batch kế tiếp (F19, BR03).</li>
+<li>Logic CW01–CW05 do batch tính sẵn (xem quy tắc ở S01/brainstorm §5.1); Superset chỉ đọc &amp; lọc (C-01, C-04).</li>
+<li>Giao việc &amp; cập nhật trạng thái <strong>ngoài phạm vi</strong> (ở CRM — C-03); dashboard read-only.</li>
+<li>Row-level security áp ngay khi load, trước phân trang/lọc (F20).</li>
+</ul>
+<h2 id="yu-cu-d-liu">Yêu cầu dữ liệu</h2>
+<ul>
+<li><strong>Đầu vào:</strong> bản ghi cảnh báo từ <code>cdp_analytics</code> (ClickHouse) gồm 10 trường tương ứng cột bảng + nguồn KH (cho bộ lọc); vai trò người dùng (SSO) cho RLS; giá trị 6 bộ lọc + tham số phân trang/sắp xếp.</li>
+<li><strong>Đầu ra:</strong> tập dòng cảnh báo đã lọc/sắp xếp/phân trang; tổng số dòng sau lọc; nhãn mốc dữ liệu.</li>
+</ul>
+<h2 id="s-lung-flow">Sơ đồ luồng (Flow)</h2>
+<h3 id="lung-1-ti-bng-danh-sch-sequence">Luồng 1 — Tải bảng danh sách (Sequence)</h3>
+<pre class="mermaid">sequenceDiagram
+  actor U as Người dùng
+  participant FE as Superset (Tab Danh sách)
+  participant RLS as Row-level Security
+  participant CH as ClickHouse (cdp_analytics)
+  U-&gt;&gt;FE: Mở tab Danh sách
+  FE-&gt;&gt;RLS: Lấy vai trò &amp; phạm vi (SSO)
+  RLS-&gt;&gt;CH: Truy vấn cảnh báo còn hiệu lực (phạm vi + lọc + phân trang)
+  CH--&gt;&gt;FE: Trả dòng dữ liệu + tổng số dòng
+  FE--&gt;&gt;U: Hiển thị bảng 10 cột + phân trang + mốc dữ liệu
+  Note over FE,CH: &lt; 3s (NFR-01); lỗi/timeout → trạng thái Error</pre>
+<h3 id="lung-2-lc-phn-trang-activity">Luồng 2 — Lọc &amp; phân trang (Activity)</h3>
+<pre class="mermaid">flowchart TD
+  A([Đổi bộ lọc / chuyển trang / đổi sắp xếp]) --&gt; B[Gom 6 giá trị lọc + tham số trang/sort]
+  B --&gt; C[Truy vấn lại trong phạm vi RLS]
+  C --&gt; D{Có dòng?}
+  D -- Không --&gt; E[Hiển thị 'Không có khách cảnh báo phù hợp']
+  D -- Có --&gt; F[Render bảng + cập nhật tổng số + chỉ số trang]
+  F --&gt; G([Hiển thị &lt; 3s])
+  C --&gt; H{Lỗi/timeout?}
+  H -- Có --&gt; I[Báo lỗi tải, giữ bộ lọc, cho thử lại]</pre>
+<h3 id="lung-3-vng-i-trng-thi-x-l-cnh-bo-state">Luồng 3 — Vòng đời trạng thái xử lý cảnh báo (State)</h3>
+<blockquote><p>Dashboard chỉ phản ánh; chuyển trạng thái do CRM/batch.</p></blockquote>
+<pre class="mermaid">stateDiagram-v2
+  [*] --&gt; N: batch phát hiện CW0x
+  N --&gt; P: CSKH bắt đầu xử lý
+  P --&gt; C: liên hệ được khách
+  C --&gt; B: khách đồng ý hẹn
+  B --&gt; R: phát sinh hóa đơn Hoàn tất mới
+  N --&gt; R: giao dịch mới (auto)
+  P --&gt; R: giao dịch mới (auto)
+  C --&gt; R: giao dịch mới (auto)
+  N --&gt; X: CSKH đánh dấu bỏ qua
+  P --&gt; X
+  C --&gt; X
+  B --&gt; X
+  R --&gt; [*]
+  X --&gt; [*]</pre>
+<h2 id="m-hnh-d-liu-mn-hnh-erd">Mô hình dữ liệu màn hình (ERD)</h2>
+<blockquote><p>Trích các thực thể S02 đụng tới (chưa có <code>05-data-model.md</code> — sẽ đối chiếu khi có).</p></blockquote>
+<pre class="mermaid">erDiagram
+  KHACH_HANG ||--o{ CANH_BAO : phat_sinh
+  CSKH ||--o{ CANH_BAO : phu_trach
+  CHI_NHANH ||--o{ CANH_BAO : thuoc
+  CANH_BAO }o--|| LOAI_CANH_BAO : phan_loai
+  CANH_BAO ||--o{ HOAT_DONG_XU_LY : co
+  KHACH_HANG {
+    string ma_kh
+    string ten_kh
+    string sdt
+    string nguon_kh
+  }
+  CANH_BAO {
+    string ma_canh_bao
+    string ma_kh
+    string ma_cn
+    string ma_cskh
+    string loai_cw
+    date ngay_phat_hien
+    int so_ngay_canh_bao
+    string trang_thai_xu_ly
+    date ngay_xu_ly_gan_nhat
+    bool con_hieu_luc
+  }
+  LOAI_CANH_BAO {
+    string ma_cw
+    string ten
+  }
+  CHI_NHANH {
+    string ma_cn
+    string ten_cn
+  }
+  CSKH {
+    string ma_cskh
+    string ten
+  }
+  HOAT_DONG_XU_LY {
+    string ma_canh_bao
+    string trang_thai
+    date ngay
+  }</pre>
+</section>
+<section class="doc-section" id="doc-CanhBaoKhachSapRoi-DanhSach-usecase-md">
+<div class="doc-section-title">CanhBaoKhachSapRoi/DanhSach/usecase.md</div>
+<h1 id="use-case-danh-sch-khch-cnh-bo-s02">Use case — Danh sách khách cảnh báo (S02)</h1>
+<h2 id="uc-s02-01-xem-danh-sch-khch-cnh-bo">UC-S02-01: Xem danh sách khách cảnh báo</h2>
+<ul>
+<li>Tác nhân (actor): CSKH/TVV, Branch Manager, Management/BU Admin, Data Analyst</li>
+<li>Trigger (kích hoạt): Người dùng vào tab "Danh sách khách cảnh báo"</li>
+<li>Tiền điều kiện: Đã đăng nhập SSO; vai trò hợp lệ; batch đã sinh dữ liệu cảnh báo</li>
+<li>Luồng chính (happy path):
+<ol>
+<li>Hệ thống xác định vai trò &amp; phạm vi (RLS).</li>
+<li>Truy vấn <code>cdp_analytics</code> lấy bản ghi cảnh báo còn hiệu lực trong phạm vi (có phân trang).</li>
+<li>Hiển thị bảng 10 cột, mặc định sắp xếp theo Số ngày cảnh báo giảm dần.</li>
+<li>Hiển thị tổng số dòng + chỉ số trang + nhãn mốc dữ liệu.</li>
+</ol>
+</li>
+<li>Luồng thay thế / ngoại lệ:
+<ul>
+<li>Phạm vi/bộ lọc không có dòng → trạng thái Rỗng.</li>
+<li>Query lỗi/timeout → báo lỗi tải, cho thử lại.</li>
+</ul>
+</li>
+<li>Hậu điều kiện (postcondition): Người dùng thấy danh sách khách cần chăm sóc trong phạm vi.</li>
+<li>Đảm bảo (guarantees): thành công → mỗi dòng đúng 10 cột; 1 khách đa cảnh báo hiển thị nhiều dòng; tối thiểu → không lộ dòng ngoài phạm vi vai trò.</li>
+<li>Trace: R-S02-01, R-S02-02, R-S02-04, R-S02-06, R-S02-N03</li>
+</ul>
+<h2 id="uc-s02-02-c-trng-thi-x-l-ca-tng-cnh-bo">UC-S02-02: Đọc trạng thái xử lý của từng cảnh báo</h2>
+<ul>
+<li>Tác nhân (actor): CSKH/TVV, quản lý</li>
+<li>Trigger: Người dùng đọc cột "Trạng thái xử lý"</li>
+<li>Tiền điều kiện: Bảng đã tải thành công</li>
+<li>Luồng chính:
+<ol>
+<li>Mỗi dòng hiển thị mã trạng thái N/P/C/B/R/X từ dữ liệu.</li>
+<li>Người dùng tham chiếu chú giải để hiểu nghĩa mã.</li>
+</ol>
+</li>
+<li>Luồng thay thế / ngoại lệ:
+<ul>
+<li>Bản ghi thiếu trạng thái → hiển thị mặc định "N Chưa xử lý" hoặc "—" (chốt khi build).</li>
+</ul>
+</li>
+<li>Hậu điều kiện: Người dùng biết khách đang ở bước xử lý nào (read-only).</li>
+<li>Đảm bảo: thành công → mã trạng thái khớp dữ liệu nguồn; không cho sửa trên dashboard.</li>
+<li>Trace: R-S02-03</li>
+</ul>
+<h2 id="uc-s02-03-lc-danh-sch-theo-nhiu-tiu-ch">UC-S02-03: Lọc danh sách theo nhiều tiêu chí</h2>
+<ul>
+<li>Tác nhân (actor): Mọi vai trò</li>
+<li>Trigger: Người dùng đổi một/nhiều bộ lọc (Chi nhánh, CSKH, Loại CB, Khoảng thời gian, Trạng thái, Nguồn KH)</li>
+<li>Tiền điều kiện: Đang ở dashboard; bộ lọc khả dụng</li>
+<li>Luồng chính:
+<ol>
+<li>Người dùng chọn giá trị bộ lọc.</li>
+<li>Hệ thống gom toàn bộ giá trị, truy vấn lại trong phạm vi RLS, áp phân trang.</li>
+<li>Cập nhật bảng + tổng số dòng (và đồng bộ KPI/chart tab Tổng quan) &lt; 3s.</li>
+</ol>
+</li>
+<li>Luồng thay thế / ngoại lệ:
+<ul>
+<li>Kết hợp lọc không có kết quả → trạng thái Rỗng.</li>
+<li>Lỗi/timeout → giữ bộ lọc, báo lỗi, cho thử lại.</li>
+<li>"Đặt lại lọc" → về mặc định và refresh.</li>
+</ul>
+</li>
+<li>Hậu điều kiện: Bảng phản ánh đúng tập dữ liệu đã lọc.</li>
+<li>Đảm bảo: thành công → kết quả khớp tổ hợp bộ lọc; tối thiểu → không vượt phạm vi RLS.</li>
+<li>Trace: R-S02-07, R-S02-08, R-S02-09, R-S02-10, R-S02-11, R-S02-12, R-S02-13, R-S02-N01</li>
+</ul>
+<h2 id="uc-s02-04-phn-trang-sp-xp-danh-sch-ln">UC-S02-04: Phân trang &amp; sắp xếp danh sách lớn</h2>
+<ul>
+<li>Tác nhân (actor): Mọi vai trò</li>
+<li>Trigger: Người dùng chuyển trang, đổi cỡ trang hoặc đổi cột sắp xếp</li>
+<li>Tiền điều kiện: Danh sách có nhiều dòng (tới hàng chục nghìn)</li>
+<li>Luồng chính:
+<ol>
+<li>Người dùng chọn trang/cỡ trang/sắp xếp.</li>
+<li>Hệ thống truy vấn theo tham số, trả đúng trang dữ liệu.</li>
+<li>Bảng cập nhật nhanh giữ phạm vi &amp; bộ lọc hiện tại.</li>
+</ol>
+</li>
+<li>Luồng thay thế / ngoại lệ:
+<ul>
+<li>Vượt quá trang cuối → đưa về trang hợp lệ gần nhất.</li>
+</ul>
+</li>
+<li>Hậu điều kiện: Người dùng duyệt được toàn bộ danh sách theo từng trang.</li>
+<li>Đảm bảo: thành công → tải nhanh đạt NFR-01 dù dữ liệu lớn (NFR-02).</li>
+<li>Trace: R-S02-05, R-S02-06, R-S02-N02</li>
+</ul>
+<h2 id="uc-s02-05-m-bo-phm-vi-d-liu-theo-vai-tr-rls">UC-S02-05: Đảm bảo phạm vi dữ liệu theo vai trò (RLS)</h2>
+<ul>
+<li>Tác nhân (actor): Hệ thống (kích hoạt bởi đăng nhập)</li>
+<li>Trigger: Người dùng truy cập tab Danh sách</li>
+<li>Tiền điều kiện: SSO trả về vai trò &amp; ánh xạ CSKH/chi nhánh/BU</li>
+<li>Luồng chính:
+<ol>
+<li>Đọc vai trò người dùng.</li>
+<li>Áp điều kiện RLS vào truy vấn bảng (CSKH→của mình; BM→chi nhánh; Mgmt/Analyst→BU/toàn bộ).</li>
+<li>Trả về chỉ dòng trong phạm vi.</li>
+</ol>
+</li>
+<li>Luồng thay thế / ngoại lệ:
+<ul>
+<li>Không xác định được vai trò → chặn truy cập.</li>
+</ul>
+</li>
+<li>Hậu điều kiện: Mọi dòng trên S02 nằm trong phạm vi vai trò.</li>
+<li>Đảm bảo: thành công → không rò rỉ dữ liệu khách ngoài phạm vi (TC-02).</li>
+<li>Trace: R-S02-N03</li>
+</ul>
+<h2 id="uc-s02-06-loi-cnh-bo-ht-hiu-lc-khi-danh-sch">UC-S02-06: Loại cảnh báo hết hiệu lực khỏi danh sách</h2>
+<ul>
+<li>Tác nhân (actor): Hệ thống (batch hằng ngày)</li>
+<li>Trigger: Khách trong nhóm cảnh báo phát sinh hóa đơn Hoàn tất mới</li>
+<li>Tiền điều kiện: Bản ghi cảnh báo đang tồn tại cho khách đó</li>
+<li>Luồng chính:
+<ol>
+<li>Batch phát hiện giao dịch mới.</li>
+<li>Đánh dấu cảnh báo hết hiệu lực (BR03).</li>
+<li>Lần refresh kế: dòng không còn xuất hiện trong bảng.</li>
+</ol>
+</li>
+<li>Luồng thay thế / ngoại lệ:
+<ul>
+<li>Trong ngày chưa refresh → dòng vẫn hiển thị tới batch kế (NFR-04 chấp nhận).</li>
+</ul>
+</li>
+<li>Hậu điều kiện: Danh sách chỉ chứa cảnh báo còn hiệu lực.</li>
+<li>Đảm bảo: thành công → không liệt kê khách đã quay lại.</li>
+<li>Trace: R-S02-14</li>
+</ul>
+</section>
+<section class="doc-section" id="doc-CanhBaoKhachSapRoi-DanhSach-userstory-md">
+<div class="doc-section-title">CanhBaoKhachSapRoi/DanhSach/userstory.md</div>
+<h1 id="user-story-danh-sch-khch-cnh-bo-s02">User story — Danh sách khách cảnh báo (S02)</h1>
+<h2 id="us-s02-01-xem-bng-danh-sch-khch-cnh-bo">US-S02-01: Xem bảng danh sách khách cảnh báo</h2>
+<p>Là <strong>CSKH/TVV</strong>, tôi muốn xem bảng khách cảnh báo với đầy đủ thông tin liên hệ, để chủ động liên hệ chăm sóc đúng khách.</p>
+<ul>
+<li>Trace: R-S02-01, R-S02-02 / F09, F18</li>
+<li>Story point: 3</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> có khách cảnh báo trong phạm vi, <strong>When</strong> mở tab Danh sách, <strong>Then</strong> thấy bảng đủ 10 cột (Mã KH, Tên KH, SĐT, Chi nhánh, Loại CB, Ngày phát hiện, Số ngày CB, CSKH, Trạng thái, Ngày xử lý gần nhất).</li>
+<li>GWT-2: <strong>Given</strong> một khách trúng CW02 và CW03, <strong>When</strong> xem bảng, <strong>Then</strong> khách đó hiển thị 2 dòng, mỗi dòng đúng loại CW.</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+<h2 id="us-s02-02-bit-s-ngy-cnh-bo-u-tin">US-S02-02: Biết số ngày cảnh báo để ưu tiên</h2>
+<p>Là <strong>CSKH/TVV</strong>, tôi muốn thấy "Số ngày cảnh báo" và danh sách mặc định sắp theo số ngày giảm dần, để ưu tiên khách cảnh báo lâu nhất.</p>
+<ul>
+<li>Trace: R-S02-04, R-S02-06 / F09</li>
+<li>Story point: 2</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> dữ liệu có ngày phát hiện khác nhau, <strong>When</strong> mở bảng, <strong>Then</strong> "Số ngày cảnh báo" mỗi dòng đúng số ngày từ ngày phát hiện đến mốc dữ liệu và bảng sắp xếp giảm dần theo cột này.</li>
+<li>GWT-2: <strong>Given</strong> đang xem bảng, <strong>When</strong> đổi cột sắp xếp, <strong>Then</strong> thứ tự dòng cập nhật đúng.</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+<h2 id="us-s02-03-c-trng-thi-x-l">US-S02-03: Đọc trạng thái xử lý</h2>
+<p>Là <strong>Branch Manager</strong>, tôi muốn thấy trạng thái xử lý (N/P/C/B/R/X) của từng cảnh báo, để biết khách nào chưa được chăm sóc.</p>
+<ul>
+<li>Trace: R-S02-03 / F10</li>
+<li>Story point: 2</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> bảng đã tải, <strong>When</strong> đọc cột Trạng thái, <strong>Then</strong> mỗi dòng hiện đúng mã từ dữ liệu và có chú giải nghĩa 6 mã.</li>
+<li>GWT-2: <strong>Given</strong> đang xem dashboard, <strong>When</strong> thử sửa trạng thái, <strong>Then</strong> không có thao tác ghi (read-only).</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+<h2 id="us-s02-04-lc-danh-sch-theo-6-tiu-ch">US-S02-04: Lọc danh sách theo 6 tiêu chí</h2>
+<p>Là <strong>người dùng dashboard</strong>, tôi muốn lọc theo Chi nhánh, CSKH, Loại cảnh báo, Khoảng thời gian, Trạng thái xử lý và Nguồn khách hàng, để khoanh vùng đúng nhóm khách cần xử lý.</p>
+<ul>
+<li>Trace: R-S02-07…R-S02-13, R-S02-N01 / F12–F17</li>
+<li>Story point: 5</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> đang xem bảng, <strong>When</strong> chọn một tổ hợp bộ lọc, <strong>Then</strong> bảng chỉ còn dòng thoả mọi điều kiện và tổng số dòng cập nhật trong &lt; 3 giây.</li>
+<li>GWT-2: <strong>Given</strong> tổ hợp lọc không có kết quả, <strong>When</strong> áp lọc, <strong>Then</strong> bảng hiển thị "Không có khách cảnh báo phù hợp".</li>
+<li>GWT-3: <strong>Given</strong> đã áp nhiều lọc, <strong>When</strong> bấm "Đặt lại lọc", <strong>Then</strong> bộ lọc về mặc định và bảng refresh.</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [ ] Small [x] Testable</li>
+</ul>
+<h2 id="us-s02-05-phn-trang-danh-sch-ln">US-S02-05: Phân trang danh sách lớn</h2>
+<p>Là <strong>người dùng dashboard</strong>, tôi muốn phân trang/đổi cỡ trang, để duyệt danh sách hàng chục nghìn dòng mà vẫn tải nhanh.</p>
+<ul>
+<li>Trace: R-S02-05, R-S02-N02 / F11</li>
+<li>Story point: 3</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> danh sách rất lớn, <strong>When</strong> chuyển trang/đổi cỡ trang, <strong>Then</strong> đúng trang dữ liệu hiển thị và giữ phạm vi+bộ lọc hiện tại, tải &lt; 3 giây.</li>
+<li>GWT-2: <strong>Given</strong> đang ở trang cuối, <strong>When</strong> yêu cầu trang vượt giới hạn, <strong>Then</strong> hệ thống đưa về trang hợp lệ gần nhất.</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+<h2 id="us-s02-06-ch-thy-khch-trong-phm-vi-vai-tr">US-S02-06: Chỉ thấy khách trong phạm vi vai trò</h2>
+<p>Là <strong>CSKH/TVV</strong>, tôi muốn danh sách chỉ hiện khách của mình, để bảo mật dữ liệu và tập trung đúng phạm vi.</p>
+<ul>
+<li>Trace: R-S02-N03 / F20</li>
+<li>Story point: 3</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> đăng nhập là CSKH, <strong>When</strong> mở bảng, <strong>Then</strong> chỉ thấy dòng khách được gán cho tôi.</li>
+<li>GWT-2: <strong>Given</strong> đăng nhập là Branch Manager, <strong>When</strong> mở bảng, <strong>Then</strong> thấy toàn chi nhánh nhưng không sang chi nhánh khác.</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+<h2 id="us-s02-07-khng-hin-khch-quay-li">US-S02-07: Không hiện khách đã quay lại</h2>
+<p>Là <strong>CSKH/TVV</strong>, tôi muốn cảnh báo hết hiệu lực biến mất khỏi danh sách, để không liên hệ nhầm khách đã phát sinh giao dịch mới.</p>
+<ul>
+<li>Trace: R-S02-14 / F19</li>
+<li>Story point: 2</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> khách trong nhóm cảnh báo phát sinh hóa đơn Hoàn tất mới, <strong>When</strong> batch refresh kế tiếp, <strong>Then</strong> dòng cảnh báo đó không còn trong bảng.</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+</section>
+<section class="doc-section" id="doc-CanhBaoKhachSapRoi-TongQuan-ascii-screen-md">
+<div class="doc-section-title">CanhBaoKhachSapRoi/TongQuan/ascii-screen.md</div>
+<h1 id="wireframe-tng-quan-cnh-bo-s01">Wireframe — Tổng quan cảnh báo (S01)</h1>
+<pre><code>+------------------------------------------------------------------------------+
+| Dashboard: Cảnh Báo Khách Sắp Rơi                              [Người dùng ▾] |
++------------------------------------------------------------------------------+
+| ( • Tổng quan )  ( Danh sách khách cảnh báo )      Dữ liệu tính đến: 11/06/2026|
++------------------------------------------------------------------------------+
+| Bộ lọc:  [Chi nhánh ▾] [CSKH ▾] [Loại CB ▾] [Khoảng TG ▾] [Trạng thái ▾]      |
+|          [Nguồn KH ▾]                                          [Đặt lại lọc]   |
++------------------------------------------------------------------------------+
+|  +-------------+ +-------------+ +-------------+ +-------------+               |
+|  | TỔNG KHÁCH  | |    CW01     | |    CW02     | |    CW03     |               |
+|  |  SẮP RƠI    | | Chưa lịch L2| | 7 ngày chưa | | 14 ngày chưa|               |
+|  |   1.248     | |    320      | | chăm sóc 410| | quay lại 268|               |
+|  +-------------+ +-------------+ +-------------+ +-------------+               |
+|  +-------------+ +-------------+                                              |
+|  |    CW04     | |    CW05     |                                              |
+|  | Voucher chưa| | Bill đầu cao|                                              |
+|  | dùng   150  | | chưa TM  98 |     (distinct ≤ tổng các CW vì 1 KH nhiều CB)|
+|  +-------------+ +-------------+                                              |
++------------------------------------------------------------------------------+
+|  Phân tích đa chiều                                                            |
+|  +--------------------------------+  +--------------------------------+        |
+|  | Theo Chi nhánh           [bar] |  | Theo CSKH phụ trách  [bar topN]|        |
+|  |  CN A  ███████████ 240         |  |  NV.An   █████████ 180         |        |
+|  |  CN B  ████████ 175            |  |  NV.Bình █████████ 165         |        |
+|  |  CN C  ██████ 130              |  |  NV.Cường██████ 120  …  Khác   |        |
+|  +--------------------------------+  +--------------------------------+        |
+|  +--------------------------------+  +--------------------------------+        |
+|  | Theo Nguồn KH         [pie]    |  | Theo Nhóm dịch vụ      [bar]    |        |
+|  |  Facebook 40% · Giới thiệu 28% |  |  Da liễu ███ · Spa ██ · …      |        |
+|  |  Walk-in 18% · Khác 14%        |  |                                |        |
+|  +--------------------------------+  +--------------------------------+        |
+|  +--------------------------------------------------------------+             |
+|  | Theo Loại cảnh báo (CW01–CW05)                  [bar/pie]     |             |
+|  |  CW02 ██████████ · CW01 ████████ · CW03 ██████ · CW04 ███ ·   |             |
+|  |  CW05 ██                                                       |             |
+|  +--------------------------------------------------------------+             |
++------------------------------------------------------------------------------+</code></pre>
+<p>Chú thích các thành phần:</p>
+<ul>
+<li><strong>Tab bar (Tổng quan / Danh sách):</strong> chuyển giữa S01 và S02; bộ lọc cấp dashboard áp chung cho cả 2 tab.</li>
+<li><strong>Nhãn "Dữ liệu tính đến":</strong> mốc batch hằng ngày (F03) — read-only.</li>
+<li><strong>Thanh bộ lọc (6 tiêu chí):</strong> Chi nhánh, CSKH, Loại CB, Khoảng thời gian, Trạng thái xử lý, Nguồn KH (F12–F17) — đổi giá trị → KPI + biểu đồ refresh đồng thời.</li>
+<li><strong>6 KPI card (F01/F02):</strong> Tổng distinct + CW01–CW05; click không điều hướng (read-only), chỉ hiển thị số.</li>
+<li><strong>5 biểu đồ phân tích (F04–F08):</strong> Chi nhánh, CSKH (top N + "Khác"), Nguồn KH, Nhóm dịch vụ, Loại cảnh báo. Hover xem số chi tiết.</li>
+<li><strong>Phạm vi dữ liệu:</strong> mọi con số đã áp row-level security theo vai trò (F20); cảnh báo hết hiệu lực không xuất hiện (F19).</li>
+</ul>
+</section>
+<section class="doc-section" id="doc-CanhBaoKhachSapRoi-TongQuan-brainstorm-md">
+<div class="doc-section-title">CanhBaoKhachSapRoi/TongQuan/brainstorm.md</div>
+<h1 id="brainstorm-tng-quan-cnh-bo-s01">Brainstorm — Tổng quan cảnh báo (S01)</h1>
+<h2 id="mc-ch-mn-hnh">Mục đích màn hình</h2>
+<p>CSKH/TVV, Branch Manager, Management/BU Admin và Data Analyst mở tab này để <strong>nắm nhanh bức tranh tổng thể</strong> về khách sắp rơi trong phạm vi vai trò: tổng số khách, phân bố theo 5 loại cảnh báo (CW01–CW05) và các góc nhìn phân tích đa chiều (chi nhánh, CSKH, nguồn KH, nhóm dịch vụ, loại cảnh báo). Đây là tab "đọc tình hình" trước khi sang tab Danh sách để hành động.</p>
+<h2 id="thnh-phn-hnh-vi">Thành phần &amp; hành vi</h2>
+<ul>
+<li><strong>6 KPI card</strong> (F01, F02):
+<ul>
+<li>Tổng khách sắp rơi (đếm <strong>distinct</strong> khách — 1 khách trúng nhiều CW chỉ tính 1).</li>
+<li>CW01 Khách mới chưa có lịch lần 2.</li>
+<li>CW02 Khách 7 ngày chưa chăm sóc.</li>
+<li>CW03 Khách 14 ngày chưa quay lại.</li>
+<li>CW04 Khách nhận voucher chưa dùng.</li>
+<li>CW05 Bill đầu cao chưa tái mua.</li>
+</ul>
+</li>
+<li><strong>Nhãn mốc dữ liệu</strong> (F03): "Dữ liệu tính đến ngày …" — phản ánh batch cập nhật hằng ngày.</li>
+<li><strong>Biểu đồ phân tích</strong> (F04–F08): 5 chart
+<ul>
+<li>Theo Chi nhánh (cột/bar).</li>
+<li>Theo CSKH phụ trách (cột/bar, top N).</li>
+<li>Theo Nguồn khách hàng (tỷ trọng — pie/bar).</li>
+<li>Theo Nhóm dịch vụ (cột/bar).</li>
+<li>Theo Loại cảnh báo CW01–CW05 (cột/pie).</li>
+</ul>
+</li>
+<li><strong>Bộ lọc cấp dashboard</strong> (F12–F17, dùng chung với tab Danh sách) → đổi giá trị thì KPI + biểu đồ cập nhật đồng thời.</li>
+<li><strong>Cross-cutting:</strong> F18 (logic phân loại CW do batch tính sẵn), F19 (cảnh báo hết hiệu lực bị loại ở lần refresh kế), F20 (row-level security áp khi load).</li>
+</ul>
+<h2 id="trng-thi-edge-case">Trạng thái &amp; edge case</h2>
+<ul>
+<li><strong>Loading:</strong> skeleton cho KPI cards &amp; charts khi truy vấn ClickHouse.</li>
+<li><strong>Rỗng:</strong> phạm vi vai trò không có khách cảnh báo nào → KPI = 0, biểu đồ hiển thị "Không có dữ liệu".</li>
+<li><strong>Lỗi:</strong> query lỗi/timeout (NFR-01 &lt; 3s) → thông báo lỗi tải, gợi ý thử lại / thu hẹp bộ lọc.</li>
+<li><strong>Không có quyền:</strong> chưa đăng nhập SSO / không thuộc vai trò hợp lệ → Superset chặn truy cập dashboard.</li>
+<li><strong>Một chiều phân tích quá nhiều nhóm</strong> (vd nhiều CSKH) → giới hạn top N + gộp "Khác".</li>
+</ul>
+<h2 id="cu-hi-m">Câu hỏi mở</h2>
+<ul>
+<li>OQ-01: Cảnh báo &amp; trạng thái lấy từ bảng/dataset nào trong <code>cdp_analytics</code>? Logic CW01–CW05 đã tính sẵn hay cần SQL? (ảnh hưởng dataset của chart)</li>
+<li>OQ-02: "Nguồn khách hàng" lấy từ trường nào, danh mục giá trị (cho chart F06)?</li>
+<li>OQ-03: "Nhóm dịch vụ" theo danh mục nào (cho chart F07)?</li>
+<li>OQ-04: Dashboard phục vụ BU nào đợt này (ND / Zema / Ocany / tất cả)?</li>
+<li>Biểu đồ CSKH/Chi nhánh hiển thị tối đa bao nhiêu nhóm trước khi gộp "Khác"?</li>
+</ul>
+</section>
+<section class="doc-section" id="doc-CanhBaoKhachSapRoi-TongQuan-design-spec-md">
+<div class="doc-section-title">CanhBaoKhachSapRoi/TongQuan/design-spec.md</div>
+<h1 id="design-spec-tng-quan-cnh-bo-m-mn-s01">Design Spec — Tổng quan cảnh báo (Mã màn: S01)</h1>
+<h2 id="1-tng-quan-ux">1. Tổng quan UX</h2>
+<ul>
+<li>Mục tiêu UX: <strong>đọc nhanh tình hình</strong> — trong vài giây nắm được quy mô khách sắp rơi và phân bố đa chiều; cảm giác tin cậy (số liệu chính xác, biết mốc dữ liệu), không gây quá tải thị giác.</li>
+<li>Thiết bị mục tiêu: <strong>Web / Desktop</strong> (dashboard Superset, màn hình lớn ưu tiên); cần đọc được trên tablet ngang.</li>
+<li>User flow tóm tắt: [Đăng nhập SSO] → [Tab <strong>Tổng quan</strong> (màn này)] → [Tab Danh sách khách cảnh báo để hành động].</li>
+</ul>
+<h2 id="2-cu-trc-layout-anatomy">2. Cấu trúc layout (anatomy)</h2>
+<ul>
+<li><strong>Header:</strong> Tên dashboard "Cảnh Báo Khách Sắp Rơi"; menu người dùng (vai trò, đăng xuất); nhãn <strong>"Dữ liệu tính đến: dd/MM/yyyy"</strong> đặt nổi bật, dễ thấy.</li>
+<li><strong>Tab bar:</strong> 2 tab — "Tổng quan" (active) và "Danh sách khách cảnh báo".</li>
+<li><strong>Thanh bộ lọc (cấp dashboard, dùng chung 2 tab):</strong> 6 control xếp hàng — Chi nhánh, CSKH phụ trách, Loại cảnh báo, Khoảng thời gian, Trạng thái xử lý, Nguồn khách hàng; kèm nút "Đặt lại lọc".</li>
+<li><strong>Body — khối KPI:</strong> dải 6 card (Tổng khách sắp rơi nổi bật nhất, rồi CW01→CW05); mỗi card: nhãn ngắn + tên đầy đủ phụ + con số lớn.</li>
+<li><strong>Body — khối phân tích:</strong> lưới 5 biểu đồ — Chi nhánh, CSKH (top N + "Khác"), Nguồn KH (tỷ trọng), Nhóm dịch vụ, Loại cảnh báo (CW01–CW05). Bố cục 2 cột, chart "Loại cảnh báo" có thể trải rộng.</li>
+<li><strong>Footer / điều hướng dưới:</strong> không có hành động ghi (read-only); có thể ghi chú nguồn dữ liệu/mốc batch.</li>
+</ul>
+<h2 id="3-component-d-liu">3. Component &amp; dữ liệu</h2>
+<table>
+<thead>
+<tr><th>Component</th><th>Loại</th><th>Mô tả / Logic</th><th>Ràng buộc (validation)</th><th>Trace</th></tr>
+</thead>
+<tbody>
+<tr><td>Nhãn mốc dữ liệu</td><td>Text/Badge</td><td>Hiển thị ngày batch gần nhất</td><td>Định dạng dd/MM/yyyy; luôn hiện</td><td>R-S01-04</td></tr>
+<tr><td>KPI "Tổng khách sắp rơi"</td><td>Metric card</td><td>Đếm distinct khách trong phạm vi+lọc</td><td>Số nguyên ≥ 0; ≤ Σ các CW</td><td>R-S01-01, R-S01-02</td></tr>
+<tr><td>5 KPI CW01–CW05</td><td>Metric card</td><td>Đếm bản ghi theo từng quy tắc CW</td><td>Số nguyên ≥ 0; nhãn đúng tên CW</td><td>R-S01-01, R-S01-03</td></tr>
+<tr><td>Chart Chi nhánh</td><td>Bar</td><td>Tổng hợp theo chi nhánh</td><td>Tổng cột = tổng bản ghi sau lọc</td><td>R-S01-05</td></tr>
+<tr><td>Chart CSKH</td><td>Bar (top N)</td><td>Top N CSKH + "Khác"; hover số chi tiết</td><td>Gộp "Khác" khi &gt; N nhóm</td><td>R-S01-06</td></tr>
+<tr><td>Chart Nguồn KH</td><td>Pie/Bar</td><td>Tỷ trọng theo nguồn</td><td>Thiếu nguồn → "Không xác định"; Σ=100%</td><td>R-S01-07</td></tr>
+<tr><td>Chart Nhóm dịch vụ</td><td>Bar</td><td>Tổng hợp theo nhóm dịch vụ</td><td>Mỗi nhóm 1 mục</td><td>R-S01-08</td></tr>
+<tr><td>Chart Loại cảnh báo</td><td>Bar/Pie</td><td>Phân bố CW01–CW05</td><td>Đủ 5 loại</td><td>R-S01-09</td></tr>
+<tr><td>Thanh bộ lọc (6)</td><td>Filter controls</td><td>Áp đồng thời cho KPI + chart</td><td>Đổi → refresh &lt; 3s; "Đặt lại" về mặc định</td><td>R-S01-10</td></tr>
+</tbody>
+</table>
+<h2 id="4-trng-thi-giao-din-ui-states">4. Trạng thái giao diện (UI States)</h2>
+<ul>
+<li>⚪ Empty: phạm vi/bộ lọc không có khách cảnh báo → KPI hiển thị 0; mỗi chart hiển thị thông điệp "Không có dữ liệu phù hợp".</li>
+<li>🔄 Loading: skeleton/placeholder cho từng KPI card &amp; từng chart trong khi truy vấn; giữ layout ổn định, không nhảy.</li>
+<li>🔴 Error: query lỗi/timeout (vượt 3s) → khối thông báo lỗi tải ở vùng tương ứng, có nút "Thử lại" và gợi ý thu hẹp bộ lọc; giữ nguyên giá trị lọc đã chọn.</li>
+<li>🟢 Success: hiển thị đầy đủ 6 KPI + 5 chart + nhãn mốc dữ liệu; chuyển mượt khi đổi bộ lọc.</li>
+</ul>
+<h2 id="5-cta-copywriting-microcopy">5. CTA &amp; Copywriting (microcopy)</h2>
+<ul>
+<li>CTA Primary: <code>Đặt lại lọc</code> (đưa bộ lọc về mặc định) · CTA Secondary: <code>Thử lại</code> (khi lỗi tải).</li>
+<li>Title: <code>Tổng quan cảnh báo</code> · Helper text mốc dữ liệu: <code>Dữ liệu tính đến: 11/06/2026</code></li>
+<li>Nhãn KPI: <code>Tổng khách sắp rơi</code>, <code>CW01 · Chưa có lịch lần 2</code>, <code>CW02 · 7 ngày chưa chăm sóc</code>, <code>CW03 · 14 ngày chưa quay lại</code>, <code>CW04 · Voucher chưa dùng</code>, <code>CW05 · Bill đầu cao chưa tái mua</code>.</li>
+<li>Empty: <code>Không có khách cảnh báo trong phạm vi/bộ lọc hiện tại.</code></li>
+<li>Error: <code>Không tải được dữ liệu. Vui lòng thử lại hoặc thu hẹp bộ lọc.</code></li>
+<li>Nhóm gộp: <code>Khác</code>, <code>Không xác định</code>.</li>
+</ul>
+<h2 id="6-edge-case-x-l-ux">6. Edge case (xử lý UX)</h2>
+<ul>
+<li>Quá nhiều nhóm trên chart CSKH/Chi nhánh → hiển thị top N, gộp phần còn lại thành "Khác"; tooltip ghi rõ số nhóm gộp.</li>
+<li>Bản ghi thiếu Nguồn KH/Nhóm dịch vụ → gộp "Không xác định" thay vì bỏ sót khỏi tổng.</li>
+<li>Nhãn dài (tên chi nhánh/CSKH) → cắt "…" kèm tooltip đầy đủ khi hover.</li>
+<li>Đổi nhiều bộ lọc liên tiếp → chỉ giữ kết quả truy vấn cuối, tránh nhấp nháy; hiển thị loading nhẹ thay vì xoá trắng.</li>
+<li>1 khách đa cảnh báo → cần chú thích nhỏ "Tổng đếm theo khách (distinct); chart Loại cảnh báo đếm theo lượt cảnh báo" để tránh hiểu nhầm số liệu lệch.</li>
+</ul>
+<h2 id="7-ghi-ch-cho-designer">7. Ghi chú cho Designer</h2>
+<ul>
+<li>Accessibility: tương phản đủ cho con số KPI lớn; không chỉ dùng màu để phân biệt mức độ cảnh báo (kèm nhãn/thứ tự); thứ tự focus: bộ lọc → KPI → chart; chart có nhãn dữ liệu/tooltip đọc được.</li>
+<li>Mức độ ưu tiên thị giác: "Tổng khách sắp rơi" nổi nhất; các CW có nguy cơ cao (CW03, CW05) có thể nhấn nhẹ về sắc độ nhưng vẫn nằm trong hệ thống design system chung (không tự định mã màu ở đây).</li>
+<li>Animation/transition: chuyển trạng thái Loading→Success mượt; refresh khi đổi bộ lọc dùng fade nhẹ, tránh giật layout.</li>
+<li>Read-only: không có nút sửa/giao việc trên màn này — tránh gợi ý hành động ghi gây hiểu nhầm phạm vi (giao việc/cập nhật trạng thái ở CRM).</li>
+</ul>
+</section>
+<section class="doc-section" id="doc-CanhBaoKhachSapRoi-TongQuan-srs-md">
+<div class="doc-section-title">CanhBaoKhachSapRoi/TongQuan/srs.md</div>
+<h1 id="c-t-yu-cu-tng-quan-cnh-bo-m-mn-s01">Đặc tả yêu cầu — Tổng quan cảnh báo (Mã màn: S01)</h1>
+<h2 id="chc-nng-truy-vt-ngun">Chức năng &amp; truy vết nguồn</h2>
+<p>Màn phục vụ: <strong>F01, F02, F03</strong> (KPI/mốc dữ liệu), <strong>F04–F08</strong> (analytics đa chiều), cross-cutting <strong>F18, F19, F20</strong>. Trace lên: F01→FR-01→BR-03 · F02→FR-02→BR-03 · F03→FR-09→BR-03 · F04–F08→FR-03→BR-03 · F18→FR-06/NFR-06→BR-02 · F19→FR-10→BR-02 · F20→FR-08/NFR-03→BR-04. Bộ lọc cấp dashboard (F12–F17) đặc tả tại S02 nhưng <strong>áp đồng thời</strong> cho mọi yêu cầu R-S01 dưới đây.</p>
+<h2 id="yu-cu-chc-nng-functional">Yêu cầu chức năng (Functional)</h2>
+<table>
+<thead>
+<tr><th>Mã</th><th>Yêu cầu (hệ thống phải...)</th><th>Trace F/FR</th><th>Acceptance criteria (đo được)</th><th>Ưu tiên</th></tr>
+</thead>
+<tbody>
+<tr><td>R-S01-01</td><td>Hiển thị 6 KPI card: Tổng khách sắp rơi + CW01, CW02, CW03, CW04, CW05</td><td>F01 / FR-01</td><td>Đủ 6 card; mỗi card có nhãn + giá trị số nguyên ≥ 0; thứ tự: Tổng → CW01…CW05</td><td>Must</td></tr>
+<tr><td>R-S01-02</td><td>"Tổng khách sắp rơi" đếm <strong>distinct</strong> khách trong phạm vi đang xem</td><td>F02 / FR-02</td><td>1 khách trúng nhiều CW chỉ tính 1; Tổng ≤ Σ(CW01..CW05); kiểm bằng tập mẫu có khách đa cảnh báo</td><td>Must</td></tr>
+<tr><td>R-S01-03</td><td>Mỗi KPI CW0x đếm số khách thuộc đúng quy tắc tương ứng</td><td>F01, F18 / FR-01, FR-06</td><td>Số mỗi card khớp định nghĩa CW01–CW05 (§Quy tắc) trên tập kiểm thử AC01–AC05</td><td>Must</td></tr>
+<tr><td>R-S01-04</td><td>Hiển thị nhãn "Dữ liệu tính đến ngày …" theo mốc batch gần nhất</td><td>F03 / FR-09</td><td>Nhãn hiện đúng ngày refresh batch; định dạng dd/MM/yyyy</td><td>Should</td></tr>
+<tr><td>R-S01-05</td><td>Hiển thị biểu đồ phân tích <strong>theo Chi nhánh</strong></td><td>F04 / FR-03</td><td>Mỗi cột = 1 chi nhánh trong phạm vi; tổng các cột = tổng bản ghi cảnh báo sau lọc</td><td>Must</td></tr>
+<tr><td>R-S01-06</td><td>Hiển thị biểu đồ phân tích <strong>theo CSKH phụ trách</strong></td><td>F05 / FR-03</td><td>Hiển thị top N CSKH + gộp "Khác"; hover ra số chính xác</td><td>Must</td></tr>
+<tr><td>R-S01-07</td><td>Hiển thị biểu đồ phân tích <strong>theo Nguồn khách hàng</strong></td><td>F06 / FR-03</td><td>Tỷ trọng các nguồn cộng lại = 100% (hoặc tổng = tổng bản ghi); nhóm thiếu nguồn gộp "Không xác định"</td><td>Should</td></tr>
+<tr><td>R-S01-08</td><td>Hiển thị biểu đồ phân tích <strong>theo Nhóm dịch vụ</strong></td><td>F07 / FR-03</td><td>Mỗi nhóm dịch vụ 1 mục; tổng = tổng bản ghi sau lọc</td><td>Should</td></tr>
+<tr><td>R-S01-09</td><td>Hiển thị biểu đồ phân tích <strong>theo Loại cảnh báo (CW01–CW05)</strong></td><td>F08 / FR-03</td><td>Đủ 5 loại; tổng = Σ bản ghi cảnh báo (không distinct vì theo loại)</td><td>Must</td></tr>
+<tr><td>R-S01-10</td><td>Mọi KPI + biểu đồ cập nhật đồng thời khi đổi bộ lọc cấp dashboard</td><td>F12–F17 / FR-05</td><td>Đổi 1 bộ lọc → toàn bộ KPI &amp; 5 chart refresh nhất quán trong &lt; 3s (NFR-01)</td><td>Must</td></tr>
+<tr><td>R-S01-11</td><td>Không hiển thị/không đếm cảnh báo đã hết hiệu lực</td><td>F19 / FR-10</td><td>Khách phát sinh giao dịch mới (hóa đơn Hoàn tất) → loại khỏi KPI &amp; chart ở lần refresh kế</td><td>Must</td></tr>
+</tbody>
+</table>
+<h2 id="yu-cu-phi-chc-nng-non-functional">Yêu cầu phi chức năng (Non-functional)</h2>
+<table>
+<thead>
+<tr><th>Mã</th><th>Loại</th><th>Yêu cầu đo được</th><th>Trace</th></tr>
+</thead>
+<tbody>
+<tr><td>R-S01-N01</td><td>Hiệu năng</td><td>Toàn màn (6 KPI + 5 chart) tải &lt; 3 giây với dữ liệu thực tế</td><td>NFR-01 / BR-03</td></tr>
+<tr><td>R-S01-N02</td><td>Bảo mật</td><td>Áp row-level security: mọi số liệu chỉ trong phạm vi vai trò (CSKH→của mình, BM→chi nhánh, Mgmt/Analyst→BU/toàn bộ)</td><td>F20 / NFR-03, BR-04</td></tr>
+<tr><td>R-S01-N03</td><td>Chính xác dữ liệu</td><td>Chỉ tính hóa đơn trạng thái <strong>Hoàn tất</strong> và voucher <strong>còn hiệu lực</strong> khi phân loại CW</td><td>F18 / NFR-06, BR-02</td></tr>
+<tr><td>R-S01-N04</td><td>Tần suất dữ liệu</td><td>Dữ liệu cập nhật theo batch hằng ngày; không yêu cầu real-time</td><td>NFR-04 / BR-02</td></tr>
+<tr><td>R-S01-N05</td><td>Tương thích</td><td>Hiển thị đúng trên Chrome/Safari/Firefox/Edge 90+; tiếng Việt Unicode</td><td>NFR-05 / BR-03</td></tr>
+</tbody>
+</table>
+<h2 id="quy-tc-nghip-v">Quy tắc nghiệp vụ</h2>
+<ul>
+<li><strong>Phân loại cảnh báo (CW01–CW05) — ngưỡng chính xác (F18):</strong>
+<ul>
+<li><strong>CW01</strong> Khách mới chưa có lịch lần 2: đúng <strong>1</strong> hóa đơn hoàn tất, sau <strong>3 ngày</strong> chưa có lịch hẹn tiếp.</li>
+<li><strong>CW02</strong> Khách 7 ngày chưa chăm sóc: sau <strong>7 ngày</strong> kể từ lần dùng dịch vụ gần nhất, không có hoạt động CSKH.</li>
+<li><strong>CW03</strong> Khách 14 ngày chưa quay lại: sau <strong>14 ngày</strong> kể từ lần dùng dịch vụ gần nhất, không phát sinh hóa đơn mới.</li>
+<li><strong>CW04</strong> Khách nhận voucher chưa dùng: voucher phát hành <strong>≥ 7 ngày</strong>, chưa dùng, còn hiệu lực.</li>
+<li><strong>CW05</strong> Bill đầu cao chưa tái mua: bill đầu tiên <strong>≥ 2.000.000 VNĐ</strong>, sau <strong>30 ngày</strong> chưa phát sinh hóa đơn mới.</li>
+</ul>
+</li>
+<li>1 khách có thể trúng nhiều CW (BR01) → KPI "Tổng" đếm distinct; KPI từng CW và chart "Loại cảnh báo" đếm theo bản ghi cảnh báo.</li>
+<li>Cảnh báo hết hiệu lực (khách có giao dịch mới) bị loại ở lần refresh batch kế tiếp (F19, BR03).</li>
+<li>Logic CW01–CW05 do batch/backend tính sẵn; Superset chỉ đọc &amp; tổng hợp (C-01, C-04).</li>
+<li>Row-level security áp ngay khi load, trước mọi tổng hợp (F20).</li>
+</ul>
+<h2 id="yu-cu-d-liu">Yêu cầu dữ liệu</h2>
+<ul>
+<li><strong>Đầu vào:</strong> bản ghi cảnh báo từ tầng Gold <code>cdp_analytics</code> (ClickHouse) gồm: mã KH, chi nhánh, CSKH phụ trách, nguồn KH, nhóm dịch vụ, loại cảnh báo (CW0x), ngày phát hiện, trạng thái xử lý; ngữ cảnh vai trò người dùng (SSO) cho RLS; giá trị bộ lọc cấp dashboard.</li>
+<li><strong>Đầu ra:</strong> 6 giá trị KPI (1 distinct + 5 theo CW); 5 tập tổng hợp cho chart (theo chi nhánh / CSKH / nguồn / nhóm DV / loại CB); nhãn mốc dữ liệu.</li>
+</ul>
+<h2 id="s-lung-flow">Sơ đồ luồng (Flow)</h2>
+<h3 id="lung-1-m-tab-tng-quan-render-sequence">Luồng 1 — Mở tab Tổng quan &amp; render (Sequence)</h3>
+<pre class="mermaid">sequenceDiagram
+  actor U as Người dùng (CSKH/Manager/Analyst)
+  participant FE as Superset (Tab Tổng quan)
+  participant RLS as Row-level Security
+  participant CH as ClickHouse (cdp_analytics)
+  U-&gt;&gt;FE: Mở dashboard / chọn tab Tổng quan
+  FE-&gt;&gt;RLS: Lấy vai trò &amp; phạm vi (SSO)
+  RLS-&gt;&gt;CH: Truy vấn cảnh báo (đã lọc phạm vi + cảnh báo còn hiệu lực)
+  CH--&gt;&gt;FE: Trả tập tổng hợp KPI + 5 chiều phân tích + mốc dữ liệu
+  FE--&gt;&gt;U: Hiển thị 6 KPI card + 5 biểu đồ + nhãn &quot;Dữ liệu tính đến…&quot;
+  Note over FE,CH: Đạt &lt; 3s (NFR-01); nếu lỗi/timeout → trạng thái Error</pre>
+<h3 id="lung-2-p-b-lc-cp-dashboard-activity">Luồng 2 — Áp bộ lọc cấp dashboard (Activity)</h3>
+<pre class="mermaid">flowchart TD
+  A([Người dùng đổi 1 bộ lọc]) --&gt; B[FE gom toàn bộ giá trị 6 bộ lọc]
+  B --&gt; C[Truy vấn lại trong phạm vi RLS]
+  C --&gt; D{Có dữ liệu?}
+  D -- Không --&gt; E[Hiển thị trạng thái Rỗng: KPI=0, chart 'Không có dữ liệu']
+  D -- Có --&gt; F[Cập nhật đồng thời 6 KPI + 5 chart]
+  F --&gt; G([Hiển thị kết quả &lt; 3s])
+  C --&gt; H{Lỗi/timeout?}
+  H -- Có --&gt; I[Hiển thị lỗi tải, gợi ý thử lại / thu hẹp lọc]</pre>
+<h3 id="lung-3-trng-thi-mn-hnh-state">Luồng 3 — Trạng thái màn hình (State)</h3>
+<pre class="mermaid">stateDiagram-v2
+  [*] --&gt; DangTai
+  DangTai --&gt; CoDuLieu: query thành công, có bản ghi
+  DangTai --&gt; Rong: query thành công, 0 bản ghi
+  DangTai --&gt; Loi: lỗi/timeout
+  CoDuLieu --&gt; DangTai: đổi bộ lọc
+  Rong --&gt; DangTai: đổi bộ lọc
+  Loi --&gt; DangTai: thử lại
+  CoDuLieu --&gt; [*]: rời tab/đăng xuất</pre>
+<h2 id="m-hnh-d-liu-mn-hnh-erd">Mô hình dữ liệu màn hình (ERD)</h2>
+<blockquote><p>Trích các thực thể S01 đụng tới (chưa có <code>05-data-model.md</code> — sẽ đối chiếu khi có). Cảnh báo là thực thể trung tâm; các chiều phân tích là thuộc tính/quan hệ.</p></blockquote>
+<pre class="mermaid">erDiagram
+  KHACH_HANG ||--o{ CANH_BAO : phat_sinh
+  CSKH ||--o{ CANH_BAO : phu_trach
+  CHI_NHANH ||--o{ CANH_BAO : thuoc
+  CANH_BAO }o--|| LOAI_CANH_BAO : phan_loai
+  KHACH_HANG {
+    string ma_kh
+    string nguon_kh
+    string nhom_dich_vu
+  }
+  CANH_BAO {
+    string ma_canh_bao
+    string ma_kh
+    string loai_cw
+    date ngay_phat_hien
+    string trang_thai_xu_ly
+    bool con_hieu_luc
+  }
+  LOAI_CANH_BAO {
+    string ma_cw
+    string ten
+  }
+  CHI_NHANH {
+    string ma_cn
+    string ten_cn
+  }
+  CSKH {
+    string ma_cskh
+    string ten
+  }</pre>
+</section>
+<section class="doc-section" id="doc-CanhBaoKhachSapRoi-TongQuan-usecase-md">
+<div class="doc-section-title">CanhBaoKhachSapRoi/TongQuan/usecase.md</div>
+<h1 id="use-case-tng-quan-cnh-bo-s01">Use case — Tổng quan cảnh báo (S01)</h1>
+<h2 id="uc-s01-01-xem-kpi-tng-quan-khch-sp-ri">UC-S01-01: Xem KPI tổng quan khách sắp rơi</h2>
+<ul>
+<li>Tác nhân (actor): CSKH/TVV, Branch Manager, Management/BU Admin, Data Analyst</li>
+<li>Trigger (kích hoạt): Người dùng mở dashboard và vào tab "Tổng quan"</li>
+<li>Tiền điều kiện: Đã đăng nhập Superset qua SSO; có vai trò hợp lệ; batch đã sinh dữ liệu cảnh báo</li>
+<li>Luồng chính (happy path):
+<ol>
+<li>Hệ thống xác định vai trò &amp; phạm vi (RLS).</li>
+<li>Truy vấn <code>cdp_analytics</code> lấy bản ghi cảnh báo còn hiệu lực trong phạm vi.</li>
+<li>Tính 6 KPI: Tổng distinct + CW01–CW05.</li>
+<li>Hiển thị 6 KPI card + nhãn "Dữ liệu tính đến ngày …".</li>
+</ol>
+</li>
+<li>Luồng thay thế / ngoại lệ:
+<ul>
+<li>Phạm vi không có khách cảnh báo → KPI = 0 (trạng thái Rỗng).</li>
+<li>Query lỗi/timeout → hiển thị lỗi tải, gợi ý thử lại.</li>
+</ul>
+</li>
+<li>Hậu điều kiện (postcondition): Người dùng thấy đúng số khách sắp rơi theo phạm vi &amp; bộ lọc hiện tại.</li>
+<li>Đảm bảo (guarantees): thành công → số liệu khớp định nghĩa CW &amp; đếm distinct; tối thiểu → không lộ dữ liệu ngoài phạm vi vai trò.</li>
+<li>Trace: R-S01-01, R-S01-02, R-S01-03, R-S01-04, R-S01-N02</li>
+</ul>
+<h2 id="uc-s01-02-xem-phn-tch-a-chiu">UC-S01-02: Xem phân tích đa chiều</h2>
+<ul>
+<li>Tác nhân (actor): Branch Manager, Management/BU Admin, Data Analyst (CSKH ở phạm vi của mình)</li>
+<li>Trigger: Người dùng cuộn tới vùng "Phân tích đa chiều" ở tab Tổng quan</li>
+<li>Tiền điều kiện: Đã load tab Tổng quan thành công</li>
+<li>Luồng chính:
+<ol>
+<li>Hệ thống tổng hợp bản ghi cảnh báo theo 5 chiều: Chi nhánh, CSKH, Nguồn KH, Nhóm dịch vụ, Loại cảnh báo.</li>
+<li>Hiển thị 5 biểu đồ tương ứng.</li>
+<li>Người dùng hover/đọc chi tiết từng nhóm.</li>
+</ol>
+</li>
+<li>Luồng thay thế / ngoại lệ:
+<ul>
+<li>Một chiều có quá nhiều nhóm (vd CSKH) → hiển thị top N + gộp "Khác".</li>
+<li>Bản ghi thiếu Nguồn KH/Nhóm dịch vụ → gộp "Không xác định".</li>
+<li>Không có dữ liệu → chart hiển thị "Không có dữ liệu".</li>
+</ul>
+</li>
+<li>Hậu điều kiện: Người dùng nắm phân bố khách cảnh báo theo từng chiều.</li>
+<li>Đảm bảo: thành công → tổng các nhóm trong mỗi chart nhất quán với tổng bản ghi sau lọc.</li>
+<li>Trace: R-S01-05, R-S01-06, R-S01-07, R-S01-08, R-S01-09</li>
+</ul>
+<h2 id="uc-s01-03-lc-v-xem-tng-quan-cp-nht-theo-b-lc">UC-S01-03: Lọc và xem tổng quan cập nhật theo bộ lọc</h2>
+<ul>
+<li>Tác nhân (actor): Mọi vai trò</li>
+<li>Trigger: Người dùng đổi giá trị một/nhiều bộ lọc cấp dashboard (Chi nhánh, CSKH, Loại CB, Khoảng thời gian, Trạng thái, Nguồn KH)</li>
+<li>Tiền điều kiện: Đang ở dashboard, bộ lọc khả dụng</li>
+<li>Luồng chính:
+<ol>
+<li>Người dùng chọn giá trị bộ lọc.</li>
+<li>Hệ thống gom toàn bộ giá trị bộ lọc, truy vấn lại trong phạm vi RLS.</li>
+<li>Cập nhật đồng thời 6 KPI + 5 biểu đồ trong &lt; 3s.</li>
+</ol>
+</li>
+<li>Luồng thay thế / ngoại lệ:
+<ul>
+<li>Kết hợp lọc không có kết quả → trạng thái Rỗng (KPI=0, chart trống).</li>
+<li>Lỗi/timeout khi truy vấn → giữ giá trị lọc, hiển thị lỗi, cho thử lại.</li>
+<li>"Đặt lại lọc" → trả về mặc định và refresh.</li>
+</ul>
+</li>
+<li>Hậu điều kiện: Tổng quan phản ánh đúng tập dữ liệu đã lọc.</li>
+<li>Đảm bảo: thành công → KPI &amp; chart đồng bộ với nhau và với bộ lọc; tối thiểu → không vượt phạm vi RLS dù lọc thế nào.</li>
+<li>Trace: R-S01-10, R-S01-N01</li>
+</ul>
+<h2 id="uc-s01-04-m-bo-phm-vi-d-liu-theo-vai-tr-rls">UC-S01-04: Đảm bảo phạm vi dữ liệu theo vai trò (RLS)</h2>
+<ul>
+<li>Tác nhân (actor): Hệ thống (kích hoạt bởi đăng nhập của người dùng)</li>
+<li>Trigger: Người dùng truy cập dashboard</li>
+<li>Tiền điều kiện: SSO trả về vai trò &amp; ánh xạ CSKH/chi nhánh/BU</li>
+<li>Luồng chính:
+<ol>
+<li>Hệ thống đọc vai trò người dùng.</li>
+<li>Áp điều kiện RLS vào mọi truy vấn KPI &amp; chart (CSKH→của mình; BM→chi nhánh; Mgmt/Analyst→BU/toàn bộ).</li>
+<li>Trả về chỉ dữ liệu trong phạm vi.</li>
+</ol>
+</li>
+<li>Luồng thay thế / ngoại lệ:
+<ul>
+<li>Không xác định được vai trò → chặn truy cập dashboard.</li>
+</ul>
+</li>
+<li>Hậu điều kiện: Mọi số liệu trên S01 nằm trong phạm vi vai trò.</li>
+<li>Đảm bảo: thành công → không rò rỉ dữ liệu ngoài phạm vi (TC-02).</li>
+<li>Trace: R-S01-N02</li>
+</ul>
+<h2 id="uc-s01-05-loi-cnh-bo-ht-hiu-lc-khi-tng-quan">UC-S01-05: Loại cảnh báo hết hiệu lực khỏi tổng quan</h2>
+<ul>
+<li>Tác nhân (actor): Hệ thống (batch hằng ngày)</li>
+<li>Trigger: Khách trong nhóm cảnh báo phát sinh giao dịch mới (hóa đơn Hoàn tất)</li>
+<li>Tiền điều kiện: Bản ghi cảnh báo đang tồn tại cho khách đó</li>
+<li>Luồng chính:
+<ol>
+<li>Batch phát hiện giao dịch mới của khách.</li>
+<li>Đánh dấu cảnh báo hết hiệu lực (BR03).</li>
+<li>Lần refresh kế: KPI &amp; chart không còn tính khách đó.</li>
+</ol>
+</li>
+<li>Luồng thay thế / ngoại lệ:
+<ul>
+<li>Trong ngày chưa refresh → cảnh báo vẫn hiển thị tới batch kế (NFR-04 chấp nhận).</li>
+</ul>
+</li>
+<li>Hậu điều kiện: Tổng quan chỉ phản ánh cảnh báo còn hiệu lực.</li>
+<li>Đảm bảo: thành công → không đếm khách đã quay lại.</li>
+<li>Trace: R-S01-11</li>
+</ul>
+</section>
+<section class="doc-section" id="doc-CanhBaoKhachSapRoi-TongQuan-userstory-md">
+<div class="doc-section-title">CanhBaoKhachSapRoi/TongQuan/userstory.md</div>
+<h1 id="user-story-tng-quan-cnh-bo-s01">User story — Tổng quan cảnh báo (S01)</h1>
+<h2 id="us-s01-01-xem-6-kpi-khch-sp-ri">US-S01-01: Xem 6 KPI khách sắp rơi</h2>
+<p>Là <strong>Management/BU Admin</strong>, tôi muốn xem 6 KPI tổng quan (tổng + CW01–CW05), để nắm nhanh quy mô khách sắp rơi và phân bố theo loại cảnh báo.</p>
+<ul>
+<li>Trace: R-S01-01, R-S01-03 / F01, F18</li>
+<li>Story point: 3</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> đã đăng nhập và có dữ liệu cảnh báo trong phạm vi, <strong>When</strong> mở tab Tổng quan, <strong>Then</strong> thấy đủ 6 KPI card theo thứ tự Tổng → CW01…CW05, mỗi card có nhãn + số nguyên ≥ 0.</li>
+<li>GWT-2: <strong>Given</strong> tập dữ liệu kiểm thử AC01–AC05, <strong>When</strong> đọc giá trị từng CW, <strong>Then</strong> mỗi số khớp đúng định nghĩa quy tắc CW tương ứng.</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+<h2 id="us-s01-02-m-distinct-tng-khch-sp-ri">US-S01-02: Đếm distinct tổng khách sắp rơi</h2>
+<p>Là <strong>Management/BU Admin</strong>, tôi muốn "Tổng khách sắp rơi" đếm distinct khách, để không bị thổi phồng số khi 1 khách trúng nhiều cảnh báo.</p>
+<ul>
+<li>Trace: R-S01-02 / F02</li>
+<li>Story point: 2</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> một khách trúng CW02 và CW03, <strong>When</strong> xem KPI Tổng, <strong>Then</strong> khách đó chỉ được đếm 1 lần.</li>
+<li>GWT-2: <strong>Given</strong> dữ liệu bất kỳ, <strong>When</strong> so sánh, <strong>Then</strong> Tổng ≤ Σ(CW01..CW05).</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+<h2 id="us-s01-03-bit-mc-d-liu">US-S01-03: Biết mốc dữ liệu</h2>
+<p>Là <strong>người dùng dashboard</strong>, tôi muốn thấy "Dữ liệu tính đến ngày …", để biết số liệu cập nhật tới thời điểm nào (batch hằng ngày).</p>
+<ul>
+<li>Trace: R-S01-04 / F03</li>
+<li>Story point: 1</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> batch chạy xong ngày 11/06, <strong>When</strong> mở tab Tổng quan, <strong>Then</strong> nhãn hiển thị "Dữ liệu tính đến: 11/06/2026".</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+<h2 id="us-s01-04-phn-tch-theo-chi-nhnh-cskh">US-S01-04: Phân tích theo Chi nhánh &amp; CSKH</h2>
+<p>Là <strong>Branch Manager</strong>, tôi muốn xem khách cảnh báo phân bố theo chi nhánh và theo CSKH, để điều phối nguồn lực chăm sóc.</p>
+<ul>
+<li>Trace: R-S01-05, R-S01-06 / F04, F05</li>
+<li>Story point: 3</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> có cảnh báo ở nhiều chi nhánh, <strong>When</strong> xem chart Chi nhánh, <strong>Then</strong> mỗi cột = 1 chi nhánh và tổng các cột = tổng bản ghi sau lọc.</li>
+<li>GWT-2: <strong>Given</strong> số CSKH lớn, <strong>When</strong> xem chart CSKH, <strong>Then</strong> hiển thị top N + "Khác", hover ra số chính xác.</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+<h2 id="us-s01-05-phn-tch-theo-ngun-kh-nhm-dch-v-loi-cnh-bo">US-S01-05: Phân tích theo Nguồn KH, Nhóm dịch vụ, Loại cảnh báo</h2>
+<p>Là <strong>Management/BU Admin</strong>, tôi muốn xem phân bố theo nguồn khách hàng, nhóm dịch vụ và loại cảnh báo, để hiểu nhóm khách nào đang có nguy cơ cao.</p>
+<ul>
+<li>Trace: R-S01-07, R-S01-08, R-S01-09 / F06, F07, F08</li>
+<li>Story point: 3</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> có dữ liệu, <strong>When</strong> xem chart Nguồn KH, <strong>Then</strong> tỷ trọng các nguồn cộng = 100% (bản ghi thiếu nguồn gộp "Không xác định").</li>
+<li>GWT-2: <strong>Given</strong> có cả 5 loại CW, <strong>When</strong> xem chart Loại cảnh báo, <strong>Then</strong> đủ 5 mục CW01–CW05.</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+<h2 id="us-s01-06-lc-v-xem-tng-quan-cp-nht">US-S01-06: Lọc và xem tổng quan cập nhật</h2>
+<p>Là <strong>người dùng dashboard</strong>, tôi muốn đổi bộ lọc và thấy KPI + biểu đồ cập nhật đồng thời, để khoanh vùng đúng nhóm khách cần quan tâm.</p>
+<ul>
+<li>Trace: R-S01-10, R-S01-N01 / F12–F17</li>
+<li>Story point: 5</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> đang xem tab Tổng quan, <strong>When</strong> đổi 1 bộ lọc, <strong>Then</strong> toàn bộ 6 KPI + 5 chart refresh nhất quán trong &lt; 3 giây.</li>
+<li>GWT-2: <strong>Given</strong> kết hợp lọc không có kết quả, <strong>When</strong> áp lọc, <strong>Then</strong> KPI = 0 và chart hiển thị "Không có dữ liệu".</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [ ] Small [x] Testable</li>
+</ul>
+<h2 id="us-s01-07-ch-thy-d-liu-trong-phm-vi-vai-tr">US-S01-07: Chỉ thấy dữ liệu trong phạm vi vai trò</h2>
+<p>Là <strong>CSKH/TVV</strong>, tôi muốn tổng quan chỉ tính khách của mình, để bảo mật dữ liệu và tập trung đúng phạm vi.</p>
+<ul>
+<li>Trace: R-S01-N02 / F20</li>
+<li>Story point: 3</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> đăng nhập là CSKH, <strong>When</strong> mở tab Tổng quan, <strong>Then</strong> mọi KPI &amp; chart chỉ tính khách được gán cho tôi.</li>
+<li>GWT-2: <strong>Given</strong> đăng nhập là Branch Manager, <strong>When</strong> mở tab, <strong>Then</strong> số liệu gồm toàn chi nhánh nhưng không vượt sang chi nhánh khác.</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+<h2 id="us-s01-08-khng-m-khch-quay-li">US-S01-08: Không đếm khách đã quay lại</h2>
+<p>Là <strong>CSKH/TVV</strong>, tôi muốn cảnh báo hết hiệu lực bị loại khỏi tổng quan, để không liên hệ nhầm khách đã phát sinh giao dịch mới.</p>
+<ul>
+<li>Trace: R-S01-11 / F19</li>
+<li>Story point: 2</li>
+<li>Tiêu chí chấp nhận (Given-When-Then):
+<ul>
+<li>GWT-1: <strong>Given</strong> khách trong nhóm cảnh báo phát sinh hóa đơn Hoàn tất mới, <strong>When</strong> batch refresh kế tiếp, <strong>Then</strong> khách đó không còn tính trong KPI &amp; chart.</li>
+</ul>
+</li>
+<li>INVEST: [x] Independent [x] Negotiable [x] Valuable [x] Estimable [x] Small [x] Testable</li>
+</ul>
+</section>
+
+  </main>
+</div>
+<script>
+
+(function() {
+  var content = document.getElementById('content');
+  var navItems = document.querySelectorAll('.nav-item[data-target]');
+  var sections = document.querySelectorAll('.doc-section[id]');
+
+  // Click: scroll to section
+  navItems.forEach(function(item) {
+    item.addEventListener('click', function(e) {
+      var target = document.getElementById(item.dataset.target);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActive(item.dataset.target);
+      }
+    });
+  });
+
+  // Scrollspy
+  function setActive(id) {
+    navItems.forEach(function(n) {
+      n.classList.toggle('active', n.dataset.target === id);
+    });
+  }
+
+  var scrollTimer = null;
+  content.addEventListener('scroll', function() {
+    if (scrollTimer) return;
+    scrollTimer = setTimeout(function() {
+      scrollTimer = null;
+      var scrollTop = content.scrollTop;
+      var best = null;
+      sections.forEach(function(sec) {
+        if (sec.offsetTop - 60 <= scrollTop) {
+          best = sec.id;
+        }
+      });
+      if (best) setActive(best);
+    }, 50);
+  });
+
+  // Activate first item on load
+  if (navItems.length) {
+    setActive(navItems[0].dataset.target);
+  }
+})();
+
+</script>
+<script type="module">
+  // Render Mermaid diagrams khi có mạng; offline thì giữ nguyên source trong <pre class="mermaid">.
+  try {
+    const m = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+    m.default.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
+    await m.default.run({ querySelector: 'pre.mermaid' });
+  } catch (e) {
+    document.querySelectorAll('pre.mermaid').forEach(function (el) {
+      el.insertAdjacentHTML('beforebegin',
+        '<div style="font-size:.75rem;color:#888;margin:.3em 0">⚠ Sơ đồ Mermaid (cần internet để vẽ — đang hiển thị mã nguồn):</div>');
+    });
+  }
+</script>
+</body>
+</html>

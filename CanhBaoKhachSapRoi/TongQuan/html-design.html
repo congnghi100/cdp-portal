@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tổng quan cảnh báo — Dashboard Cảnh Báo Khách Sắp Rơi (S01)</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --surface:#ffffff; --surface-2:#fafbfd; --border:#e4e8ef;
+    --ink:#1b2435; --ink-2:#5b6678; --ink-3:#8a93a6;
+    --brand:#2456c7; --brand-soft:#eaf0fc;
+    --danger:#d6463b; --danger-soft:#fdecea;
+    --warn:#d98324; --warn-soft:#fcf1e2;
+    --ok:#1f9d63; --ok-soft:#e6f5ed;
+    --cw1:#6c79f0; --cw2:#d98324; --cw3:#d6463b; --cw4:#2aa7a0; --cw5:#9b51c9;
+    --shadow:0 1px 2px rgba(20,30,55,.06),0 4px 14px rgba(20,30,55,.05);
+    --radius:12px; --radius-sm:8px;
+    --font:'Segoe UI',Roboto,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+  .app{max-width:1320px;margin:0 auto;padding:0 20px 48px}
+
+  /* Header */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0 14px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#2456c7,#3f7ae0);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}
+  .brand h1{font-size:17px;font-weight:700;letter-spacing:.1px}
+  .brand small{display:block;color:var(--ink-3);font-weight:500;font-size:11.5px}
+  .topbar-right{display:flex;align-items:center;gap:14px}
+  .data-stamp{font-size:12px;color:var(--ink-2);background:var(--surface);border:1px solid var(--border);
+    padding:6px 12px;border-radius:20px}
+  .data-stamp b{color:var(--ink)}
+  .user{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);
+    padding:5px 10px 5px 5px;border-radius:20px;cursor:pointer;font-size:12.5px}
+  .avatar{width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand);
+    display:grid;place-items:center;font-weight:700;font-size:12px}
+  .user .role{color:var(--ink-3);font-size:11px}
+
+  /* Tabs */
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:18px}
+  .tab{padding:11px 18px;font-weight:600;color:var(--ink-3);border-bottom:2.5px solid transparent;
+    cursor:pointer;font-size:13.5px}
+  .tab.active{color:var(--brand);border-bottom-color:var(--brand)}
+
+  /* Filter bar */
+  .filterbar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:18px}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:150px;flex:1}
+  .field label{font-size:11.5px;color:var(--ink-2);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+  .field .sel{appearance:none;background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a93a6' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 30px 9px 11px;font-size:13px;color:var(--ink);cursor:pointer;width:100%}
+  .field .sel:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  .btn{border:none;border-radius:var(--radius-sm);padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn-ghost{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--border)}
+  .btn-ghost:hover{background:#eef1f6}
+
+  /* Section title */
+  .sec-title{display:flex;align-items:center;gap:9px;margin:6px 2px 12px;font-size:13px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.5px}
+  .sec-title::after{content:"";flex:1;height:1px;background:var(--border)}
+
+  /* KPI cards */
+  .kpis{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:14px;margin-bottom:24px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:16px 16px 14px;position:relative;overflow:hidden}
+  .kpi .tag{font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--ink-3)}
+  .kpi .name{font-size:12px;color:var(--ink-2);margin-top:2px;min-height:30px}
+  .kpi .num{font-size:30px;font-weight:800;letter-spacing:-.5px;margin-top:8px}
+  .kpi .bar{height:4px;border-radius:3px;margin-top:10px;background:var(--border)}
+  .kpi.total{background:linear-gradient(135deg,#1f4bb0,#2f64d6);border:none;color:#fff}
+  .kpi.total .tag,.kpi.total .name{color:rgba(255,255,255,.82)}
+  .kpi.total .num{color:#fff;font-size:34px}
+  .kpi.total .bar{background:rgba(255,255,255,.3)}
+  .kpi .bar.cw1{background:var(--cw1)} .kpi .bar.cw2{background:var(--cw2)}
+  .kpi .bar.cw3{background:var(--cw3)} .kpi .bar.cw4{background:var(--cw4)} .kpi .bar.cw5{background:var(--cw5)}
+  .kpi .delta{font-size:11px;font-weight:600;margin-top:6px}
+  .delta.up{color:var(--danger)} .delta.down{color:var(--ok)}
+
+  /* Charts grid */
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+  .card.wide{grid-column:1 / -1}
+  .card h3{font-size:14px;font-weight:700;margin-bottom:2px}
+  .card .sub{font-size:11.5px;color:var(--ink-3);margin-bottom:14px}
+
+  /* Horizontal bar chart */
+  .hbars{display:flex;flex-direction:column;gap:11px}
+  .hbar{display:grid;grid-template-columns:118px 1fr 46px;align-items:center;gap:10px;font-size:12.5px}
+  .hbar .lbl{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hbar .track{height:14px;background:var(--surface-2);border-radius:7px;overflow:hidden}
+  .hbar .fill{height:100%;border-radius:7px;background:var(--brand)}
+  .hbar .val{text-align:right;font-weight:700;color:var(--ink)}
+  .fill.c1{background:var(--cw1)}.fill.c2{background:var(--cw2)}.fill.c3{background:var(--cw3)}
+  .fill.c4{background:var(--cw4)}.fill.c5{background:var(--cw5)}
+
+  /* Donut (pie) using conic-gradient */
+  .pie-wrap{display:flex;align-items:center;gap:22px}
+  .donut{width:140px;height:140px;border-radius:50%;flex:0 0 auto;
+    background:conic-gradient(var(--brand) 0 40%,#3f7ae0 40% 68%,#7aa2ec 68% 86%,#c2d4f6 86% 100%);
+    display:grid;place-items:center;position:relative}
+  .donut::after{content:"";width:84px;height:84px;border-radius:50%;background:var(--surface)}
+  .donut .center{position:absolute;text-align:center}
+  .donut .center b{font-size:20px;display:block}
+  .donut .center span{font-size:10.5px;color:var(--ink-3)}
+  .legend{display:flex;flex-direction:column;gap:9px;font-size:12.5px}
+  .legend .li{display:flex;align-items:center;gap:8px;color:var(--ink-2)}
+  .legend .dot{width:11px;height:11px;border-radius:3px}
+  .legend b{margin-left:auto;color:var(--ink);font-weight:700}
+
+  .footnote{font-size:11.5px;color:var(--ink-3);margin-top:18px;padding:11px 14px;background:var(--brand-soft);
+    border-radius:var(--radius-sm);border:1px solid #d9e4fb}
+  .footnote b{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">⚠</div>
+      <div>
+        <h1>Cảnh Báo Khách Sắp Rơi</h1>
+        <small>CDP TheAdvance · Apache Superset (read-only)</small>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="data-stamp">Dữ liệu tính đến: <b>11/06/2026</b></div>
+      <div class="user">
+        <span class="avatar">QM</span>
+        <span>Quản lý BU<br><span class="role">Management / BU Admin</span></span>
+        ▾
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active">Tổng quan</div>
+    <div class="tab">Danh sách khách cảnh báo</div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filterbar">
+    <div class="field"><label>Chi nhánh</label><select class="sel"><option>Tất cả chi nhánh</option><option>CN Quận 1</option><option>CN Quận 7</option><option>CN Hà Đông</option></select></div>
+    <div class="field"><label>CSKH phụ trách</label><select class="sel"><option>Tất cả CSKH</option><option>NV. An</option><option>NV. Bình</option><option>NV. Cường</option></select></div>
+    <div class="field"><label>Loại cảnh báo</label><select class="sel"><option>Tất cả (CW01–CW05)</option><option>CW01</option><option>CW02</option><option>CW03</option><option>CW04</option><option>CW05</option></select></div>
+    <div class="field"><label>Khoảng thời gian</label><select class="sel"><option>30 ngày gần nhất</option><option>7 ngày</option><option>Tháng này</option><option>Tùy chỉnh…</option></select></div>
+    <div class="field"><label>Trạng thái xử lý</label><select class="sel"><option>Tất cả trạng thái</option><option>N · Chưa xử lý</option><option>P · Đang xử lý</option><option>C · Đã liên hệ</option><option>B · Đã đặt lịch</option></select></div>
+    <div class="field"><label>Nguồn khách hàng</label><select class="sel"><option>Tất cả nguồn</option><option>Facebook</option><option>Giới thiệu</option><option>Walk-in</option></select></div>
+    <button class="btn btn-ghost">↺ Đặt lại lọc</button>
+  </div>
+
+  <!-- KPI cards -->
+  <div class="kpis">
+    <div class="kpi total">
+      <div class="tag">TỔNG QUAN</div>
+      <div class="name">Tổng khách sắp rơi <span style="opacity:.7">(distinct)</span></div>
+      <div class="num">1.248</div>
+      <div class="delta up">▲ 6,2% so với tuần trước</div>
+      <div class="bar"></div>
+    </div>
+    <div class="kpi">
+      <div class="tag" style="color:var(--cw1)">CW01</div>
+      <div class="name">Khách mới chưa có lịch lần 2</div>
+      <div class="num">320</div>
+      <div class="bar cw1"></div>
+    </div>
+    <div class="kpi">
+      <div class="tag" style="color:var(--cw2)">CW02</div>
+      <div class="name">Khách 7 ngày chưa chăm sóc</div>
+      <div class="num">410</div>
+      <div class="bar cw2"></div>
+    </div>
+    <div class="kpi">
+      <div class="tag" style="color:var(--cw3)">CW03</div>
+      <div class="name">Khách 14 ngày chưa quay lại</div>
+      <div class="num">268</div>
+      <div class="bar cw3"></div>
+    </div>
+    <div class="kpi">
+      <div class="tag" style="color:var(--cw4)">CW04</div>
+      <div class="name">Khách nhận voucher chưa dùng</div>
+      <div class="num">150</div>
+      <div class="bar cw4"></div>
+    </div>
+    <div class="kpi">
+      <div class="tag" style="color:var(--cw5)">CW05</div>
+      <div class="name">Bill đầu cao chưa tái mua</div>
+      <div class="num">98</div>
+      <div class="bar cw5"></div>
+    </div>
+  </div>
+
+  <div class="sec-title">Phân tích đa chiều</div>
+
+  <!-- Charts -->
+  <div class="charts">
+    <!-- Chi nhánh -->
+    <div class="card">
+      <h3>Theo Chi nhánh</h3>
+      <div class="sub">Số bản ghi cảnh báo theo từng chi nhánh</div>
+      <div class="hbars">
+        <div class="hbar"><span class="lbl">CN Quận 1</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">240</span></div>
+        <div class="hbar"><span class="lbl">CN Quận 7</span><span class="track"><span class="fill" style="width:73%"></span></span><span class="val">175</span></div>
+        <div class="hbar"><span class="lbl">CN Hà Đông</span><span class="track"><span class="fill" style="width:54%"></span></span><span class="val">130</span></div>
+        <div class="hbar"><span class="lbl">CN Đà Nẵng</span><span class="track"><span class="fill" style="width:41%"></span></span><span class="val">98</span></div>
+        <div class="hbar"><span class="lbl">CN Cần Thơ</span><span class="track"><span class="fill" style="width:30%"></span></span><span class="val">72</span></div>
+      </div>
+    </div>
+
+    <!-- CSKH -->
+    <div class="card">
+      <h3>Theo CSKH phụ trách <span style="font-weight:500;color:var(--ink-3);font-size:11px">· Top 5 + Khác</span></h3>
+      <div class="sub">Phân bổ khách cảnh báo theo nhân viên CSKH</div>
+      <div class="hbars">
+        <div class="hbar"><span class="lbl">NV. An</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">180</span></div>
+        <div class="hbar"><span class="lbl">NV. Bình</span><span class="track"><span class="fill" style="width:92%"></span></span><span class="val">165</span></div>
+        <div class="hbar"><span class="lbl">NV. Cường</span><span class="track"><span class="fill" style="width:67%"></span></span><span class="val">120</span></div>
+        <div class="hbar"><span class="lbl">NV. Dung</span><span class="track"><span class="fill" style="width:53%"></span></span><span class="val">96</span></div>
+        <div class="hbar"><span class="lbl">NV. Giang</span><span class="track"><span class="fill" style="width:44%"></span></span><span class="val">78</span></div>
+        <div class="hbar"><span class="lbl" style="color:var(--ink-3)">Khác (12 NV)</span><span class="track"><span class="fill" style="width:38%;background:#aeb7c7"></span></span><span class="val">68</span></div>
+      </div>
+    </div>
+
+    <!-- Nguồn KH (pie) -->
+    <div class="card">
+      <h3>Theo Nguồn khách hàng</h3>
+      <div class="sub">Tỷ trọng khách cảnh báo theo nguồn</div>
+      <div class="pie-wrap">
+        <div class="donut"><div class="center"><b>1.248</b><span>bản ghi</span></div></div>
+        <div class="legend" style="flex:1">
+          <div class="li"><span class="dot" style="background:var(--brand)"></span> Facebook <b>40%</b></div>
+          <div class="li"><span class="dot" style="background:#3f7ae0"></span> Giới thiệu <b>28%</b></div>
+          <div class="li"><span class="dot" style="background:#7aa2ec"></span> Walk-in <b>18%</b></div>
+          <div class="li"><span class="dot" style="background:#c2d4f6"></span> Khác / Không xác định <b>14%</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nhóm dịch vụ -->
+    <div class="card">
+      <h3>Theo Nhóm dịch vụ</h3>
+      <div class="sub">Số bản ghi cảnh báo theo nhóm dịch vụ</div>
+      <div class="hbars">
+        <div class="hbar"><span class="lbl">Da liễu</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">385</span></div>
+        <div class="hbar"><span class="lbl">Spa / Massage</span><span class="track"><span class="fill" style="width:78%"></span></span><span class="val">300</span></div>
+        <div class="hbar"><span class="lbl">Phun xăm</span><span class="track"><span class="fill" style="width:55%"></span></span><span class="val">212</span></div>
+        <div class="hbar"><span class="lbl">Giảm béo</span><span class="track"><span class="fill" style="width:42%"></span></span><span class="val">162</span></div>
+        <div class="hbar"><span class="lbl">Khác</span><span class="track"><span class="fill" style="width:25%"></span></span><span class="val">97</span></div>
+      </div>
+    </div>
+
+    <!-- Loại cảnh báo (wide) -->
+    <div class="card wide">
+      <h3>Theo Loại cảnh báo (CW01–CW05)</h3>
+      <div class="sub">Phân bố theo lượt cảnh báo — tổng theo loại có thể &gt; tổng khách (1 khách có thể nhiều cảnh báo)</div>
+      <div class="hbars">
+        <div class="hbar"><span class="lbl">CW02 · 7 ngày chưa CS</span><span class="track"><span class="fill c2" style="width:100%"></span></span><span class="val">410</span></div>
+        <div class="hbar"><span class="lbl">CW01 · Chưa lịch lần 2</span><span class="track"><span class="fill c1" style="width:78%"></span></span><span class="val">320</span></div>
+        <div class="hbar"><span class="lbl">CW03 · 14 ngày chưa về</span><span class="track"><span class="fill c3" style="width:65%"></span></span><span class="val">268</span></div>
+        <div class="hbar"><span class="lbl">CW04 · Voucher chưa dùng</span><span class="track"><span class="fill c4" style="width:37%"></span></span><span class="val">150</span></div>
+        <div class="hbar"><span class="lbl">CW05 · Bill đầu cao</span><span class="track"><span class="fill c5" style="width:24%"></span></span><span class="val">98</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <b>Ghi chú:</b> "Tổng khách sắp rơi" đếm theo khách (distinct) nên ≤ tổng các nhóm CW. Mọi số liệu đã áp
+    row-level security theo vai trò (CSKH thấy khách của mình; Branch Manager thấy chi nhánh; Management/Analyst thấy BU/toàn bộ);
+    cảnh báo hết hiệu lực (khách đã phát sinh giao dịch mới) không được tính. Dữ liệu cập nhật theo batch hằng ngày.
+  </div>
+
+</div>
+</body>
+</html>

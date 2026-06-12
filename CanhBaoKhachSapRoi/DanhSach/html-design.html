@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danh sách khách cảnh báo — Dashboard Cảnh Báo Khách Sắp Rơi (S02)</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --surface:#ffffff; --surface-2:#fafbfd; --border:#e4e8ef;
+    --ink:#1b2435; --ink-2:#5b6678; --ink-3:#8a93a6;
+    --brand:#2456c7; --brand-soft:#eaf0fc;
+    --cw1:#6c79f0; --cw2:#d98324; --cw3:#d6463b; --cw4:#2aa7a0; --cw5:#9b51c9;
+    /* status colors */
+    --st-n:#8a93a6; --st-n-bg:#eef1f6;
+    --st-p:#2456c7; --st-p-bg:#eaf0fc;
+    --st-c:#2aa7a0; --st-c-bg:#e3f5f3;
+    --st-b:#d98324; --st-b-bg:#fcf1e2;
+    --st-r:#1f9d63; --st-r-bg:#e6f5ed;
+    --st-x:#a0a7b4; --st-x-bg:#f1f2f5;
+    --shadow:0 1px 2px rgba(20,30,55,.06),0 4px 14px rgba(20,30,55,.05);
+    --radius:12px; --radius-sm:8px;
+    --font:'Segoe UI',Roboto,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+  .app{max-width:1320px;margin:0 auto;padding:0 20px 48px}
+
+  /* Header */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0 14px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#2456c7,#3f7ae0);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}
+  .brand h1{font-size:17px;font-weight:700;letter-spacing:.1px}
+  .brand small{display:block;color:var(--ink-3);font-weight:500;font-size:11.5px}
+  .topbar-right{display:flex;align-items:center;gap:14px}
+  .data-stamp{font-size:12px;color:var(--ink-2);background:var(--surface);border:1px solid var(--border);
+    padding:6px 12px;border-radius:20px}
+  .data-stamp b{color:var(--ink)}
+  .user{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);
+    padding:5px 10px 5px 5px;border-radius:20px;cursor:pointer;font-size:12.5px}
+  .avatar{width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand);
+    display:grid;place-items:center;font-weight:700;font-size:12px}
+  .user .role{color:var(--ink-3);font-size:11px}
+
+  /* Tabs */
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:18px}
+  .tab{padding:11px 18px;font-weight:600;color:var(--ink-3);border-bottom:2.5px solid transparent;cursor:pointer;font-size:13.5px}
+  .tab.active{color:var(--brand);border-bottom-color:var(--brand)}
+
+  /* Filter bar */
+  .filterbar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:18px}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:150px;flex:1}
+  .field label{font-size:11.5px;color:var(--ink-2);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+  .field .sel{appearance:none;background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a93a6' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 30px 9px 11px;font-size:13px;color:var(--ink);cursor:pointer;width:100%}
+  .field .sel:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  .btn{border:none;border-radius:var(--radius-sm);padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn-ghost{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--border)}
+  .btn-ghost:hover{background:#eef1f6}
+
+  /* Toolbar above table */
+  .toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:10px}
+  .toolbar .total{font-size:13.5px;color:var(--ink-2)}
+  .toolbar .total b{color:var(--ink);font-size:15px}
+  .toolbar-right{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-2)}
+  .sortpill{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:6px 12px}
+  .sortpill b{color:var(--ink)}
+
+  /* Table */
+  .tablecard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:12.8px}
+  thead th{background:var(--surface-2);text-align:left;padding:12px 14px;font-size:11.5px;font-weight:700;
+    color:var(--ink-2);text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--border);white-space:nowrap}
+  thead th.sorted{color:var(--brand)}
+  tbody td{padding:12px 14px;border-bottom:1px solid #eef1f5;color:var(--ink);white-space:nowrap}
+  tbody tr:hover{background:#f8faff}
+  tbody tr:last-child td{border-bottom:none}
+  .mono{font-variant-numeric:tabular-nums}
+  .name{font-weight:600}
+  .muted{color:var(--ink-3)}
+  td.num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .days{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:3px 8px;border-radius:6px;font-weight:700;font-size:12px}
+  .days.hi{background:var(--st-r-bg);color:var(--st-r)}
+  .days.mid{background:var(--st-b-bg);color:var(--st-b)}
+  .days.warn{background:var(--st-c-bg);color:var(--st-c)}
+  .days.crit{background:#fdecea;color:var(--cw3)}
+
+  .cw{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12px}
+  .cw::before{content:"";width:8px;height:8px;border-radius:50%}
+  .cw.c1::before{background:var(--cw1)} .cw.c2::before{background:var(--cw2)}
+  .cw.c3::before{background:var(--cw3)} .cw.c4::before{background:var(--cw4)} .cw.c5::before{background:var(--cw5)}
+
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 7px;border-radius:20px;font-size:11.5px;font-weight:700}
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%}
+  .b-n{background:var(--st-n-bg);color:var(--st-n)} .b-n::before{background:var(--st-n)}
+  .b-p{background:var(--st-p-bg);color:var(--st-p)} .b-p::before{background:var(--st-p)}
+  .b-c{background:var(--st-c-bg);color:var(--st-c)} .b-c::before{background:var(--st-c)}
+  .b-b{background:var(--st-b-bg);color:var(--st-b)} .b-b::before{background:var(--st-b)}
+
+  /* Pagination */
+  .pager{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:var(--surface-2);border-top:1px solid var(--border);flex-wrap:wrap;gap:10px}
+  .pages{display:flex;align-items:center;gap:5px}
+  .pg{min-width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--border);border-radius:7px;background:var(--surface);
+    font-size:12.5px;color:var(--ink-2);cursor:pointer;padding:0 8px}
+  .pg.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .pg:hover:not(.active){background:#eef1f6}
+  .pagesize{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+  .pagesize .sel{appearance:none;border:1px solid var(--border);border-radius:7px;padding:6px 26px 6px 10px;background:var(--surface);font-size:12.5px;cursor:pointer}
+
+  .legend-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;padding:11px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:11.5px;color:var(--ink-2)}
+  .legend-row .li{display:flex;align-items:center;gap:6px}
+  .legend-row .sw{width:9px;height:9px;border-radius:50%}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">⚠</div>
+      <div>
+        <h1>Cảnh Báo Khách Sắp Rơi</h1>
+        <small>CDP TheAdvance · Apache Superset (read-only)</small>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="data-stamp">Dữ liệu tính đến: <b>11/06/2026</b></div>
+      <div class="user">
+        <span class="avatar">AN</span>
+        <span>NV. An<br><span class="role">CSKH / TVV</span></span>
+        ▾
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab">Tổng quan</div>
+    <div class="tab active">Danh sách khách cảnh báo</div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filterbar">
+    <div class="field"><label>Chi nhánh</label><select class="sel"><option>Tất cả chi nhánh</option><option>CN Quận 1</option><option>CN Quận 7</option><option>CN Hà Đông</option></select></div>
+    <div class="field"><label>CSKH phụ trách</label><select class="sel"><option>NV. An</option><option>Tất cả CSKH</option><option>NV. Bình</option></select></div>
+    <div class="field"><label>Loại cảnh báo</label><select class="sel"><option>Tất cả (CW01–CW05)</option><option>CW01</option><option>CW02</option><option>CW03</option><option>CW04</option><option>CW05</option></select></div>
+    <div class="field"><label>Khoảng thời gian</label><select class="sel"><option>30 ngày gần nhất</option><option>7 ngày</option><option>Tháng này</option><option>Tùy chỉnh…</option></select></div>
+    <div class="field"><label>Trạng thái xử lý</label><select class="sel"><option>Đang xử lý (N,P,C,B)</option><option>Tất cả trạng thái</option><option>N · Chưa xử lý</option><option>P · Đang xử lý</option></select></div>
+    <div class="field"><label>Nguồn khách hàng</label><select class="sel"><option>Tất cả nguồn</option><option>Facebook</option><option>Giới thiệu</option><option>Walk-in</option></select></div>
+    <button class="btn btn-ghost">↺ Đặt lại lọc</button>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="total">Tổng: <b>1.248</b> khách cảnh báo phù hợp bộ lọc</div>
+    <div class="toolbar-right">
+      <span class="sortpill">Sắp xếp: <b>Số ngày cảnh báo</b> ↓</span>
+      <span>Trang 1 / 25</span>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="tablecard">
+    <table>
+      <thead>
+        <tr>
+          <th>Mã KH</th>
+          <th>Tên KH</th>
+          <th>SĐT</th>
+          <th>Chi nhánh</th>
+          <th>Loại cảnh báo</th>
+          <th>Ngày phát hiện</th>
+          <th class="sorted">Số ngày CB ↓</th>
+          <th>CSKH phụ trách</th>
+          <th>Trạng thái</th>
+          <th>Ngày xử lý gần nhất</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">KH100345</td><td class="name">Lê Thị C</td><td class="mono muted">09xx•••012</td>
+          <td>CN Quận 7</td><td><span class="cw c5">CW05</span></td><td class="mono">12/05/2026</td>
+          <td class="num"><span class="days crit">30</span></td><td>NV. Bình</td>
+          <td><span class="badge b-c">C · Đã liên hệ</span></td><td class="mono muted">09/06/2026</td>
+        </tr>
+        <tr>
+          <td class="mono">KH100912</td><td class="name">Nguyễn Văn H</td><td class="mono muted">09xx•••556</td>
+          <td>CN Quận 1</td><td><span class="cw c3">CW03</span></td><td class="mono">23/05/2026</td>
+          <td class="num"><span class="days crit">19</span></td><td>NV. An</td>
+          <td><span class="badge b-p">P · Đang xử lý</span></td><td class="mono muted">10/06/2026</td>
+        </tr>
+        <tr>
+          <td class="mono">KH100128</td><td class="name">Trần Thị Bích Ng…</td><td class="mono muted">09xx•••778</td>
+          <td>CN Hà Đông</td><td><span class="cw c3">CW03</span></td><td class="mono">28/05/2026</td>
+          <td class="num"><span class="days mid">14</span></td><td>NV. An</td>
+          <td><span class="badge b-n">N · Chưa xử lý</span></td><td class="mono muted">—</td>
+        </tr>
+        <tr>
+          <td class="mono">KH100256</td><td class="name">Phạm Văn D</td><td class="mono muted">09xx•••234</td>
+          <td>CN Quận 1</td><td><span class="cw c4">CW04</span></td><td class="mono">29/05/2026</td>
+          <td class="num"><span class="days mid">13</span></td><td>NV. Cường</td>
+          <td><span class="badge b-b">B · Đã đặt lịch</span></td><td class="mono muted">08/06/2026</td>
+        </tr>
+        <tr>
+          <td class="mono">KH100777</td><td class="name">Đỗ Thị E</td><td class="mono muted">09xx•••345</td>
+          <td>CN Quận 7</td><td><span class="cw c2">CW02</span></td><td class="mono">04/06/2026</td>
+          <td class="num"><span class="days warn">7</span></td><td>NV. An</td>
+          <td><span class="badge b-p">P · Đang xử lý</span></td><td class="mono muted">10/06/2026</td>
+        </tr>
+        <tr>
+          <td class="mono">KH100489</td><td class="name">Vũ Minh F</td><td class="mono muted">09xx•••901</td>
+          <td>CN Hà Đông</td><td><span class="cw c2">CW02</span></td><td class="mono">05/06/2026</td>
+          <td class="num"><span class="days warn">6</span></td><td>NV. Bình</td>
+          <td><span class="badge b-n">N · Chưa xử lý</span></td><td class="mono muted">—</td>
+        </tr>
+        <tr>
+          <td class="mono">KH100634</td><td class="name">Hoàng Thị G</td><td class="mono muted">09xx•••120</td>
+          <td>CN Quận 1</td><td><span class="cw c1">CW01</span></td><td class="mono">08/06/2026</td>
+          <td class="num"><span class="days hi">3</span></td><td>NV. Cường</td>
+          <td><span class="badge b-n">N · Chưa xử lý</span></td><td class="mono muted">—</td>
+        </tr>
+        <tr>
+          <td class="mono">KH100701</td><td class="name">Bùi Văn K</td><td class="mono muted">09xx•••467</td>
+          <td>CN Quận 7</td><td><span class="cw c1">CW01</span></td><td class="mono">08/06/2026</td>
+          <td class="num"><span class="days hi">3</span></td><td>NV. An</td>
+          <td><span class="badge b-n">N · Chưa xử lý</span></td><td class="mono muted">—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="pager">
+      <div class="pagesize">
+        Hiển thị
+        <select class="sel"><option>50 / trang</option><option>100 / trang</option><option>200 / trang</option></select>
+        (1–50 trong 1.248)
+      </div>
+      <div class="pages">
+        <span class="pg">« Trước</span>
+        <span class="pg active">1</span>
+        <span class="pg">2</span>
+        <span class="pg">3</span>
+        <span class="pg">…</span>
+        <span class="pg">25</span>
+        <span class="pg">Sau »</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status legend -->
+  <div class="legend-row">
+    <span style="font-weight:700;color:var(--ink)">Chú giải trạng thái:</span>
+    <span class="li"><span class="sw" style="background:var(--st-n)"></span> N · Chưa xử lý</span>
+    <span class="li"><span class="sw" style="background:var(--st-p)"></span> P · Đang xử lý</span>
+    <span class="li"><span class="sw" style="background:var(--st-c)"></span> C · Đã liên hệ</span>
+    <span class="li"><span class="sw" style="background:var(--st-b)"></span> B · Đã đặt lịch</span>
+    <span class="li"><span class="sw" style="background:var(--st-r)"></span> R · Đã quay lại (kết thúc)</span>
+    <span class="li"><span class="sw" style="background:var(--st-x)"></span> X · Bỏ qua (kết thúc)</span>
+    <span class="li" style="margin-left:auto;color:var(--ink-3)">Read-only — giao việc & cập nhật trạng thái thực hiện ở CRM</span>
+  </div>
+
+</div>
+</body>
+</html>
